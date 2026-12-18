@@ -1,0 +1,285 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="UTF-8"><title>Building a Stable, Dedicated Exit Node on a Cheap VPS for Under $20: Deploying VLESS + REALITY and Tuning BBR - frency.me</title><meta name="description" content="How I turned a cheap US East VPS that costs under $20 a year into a stable self-hosted exit node: adding an upstream relay plus VLESS/REALITY to fix dropped direct connections, then digging through sysctl and enabling BBR + fq with larger buffers to bring upload speed back from 0.26 Mbps to 3.27 Mbps."><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="canonical" href="https://zhangyuliang1994.github.io/en/blog/vps-vless-reality-bbr/"><link rel="sitemap" href="/sitemap-index.xml"><meta name="generator" content="Astro v5.16.6"><link rel="alternate" hreflang="en" href="https://zhangyuliang1994.github.io/en/blog/vps-vless-reality-bbr/"><link rel="alternate" hreflang="zh-CN" href="https://zhangyuliang1994.github.io/zh-cn/blog/vps-vless-reality-bbr/"><link rel="alternate" hreflang="x-default" href="https://zhangyuliang1994.github.io/en/blog/vps-vless-reality-bbr/"><!-- RSS feed auto-discovery --><link rel="alternate" type="application/rss+xml" title="Building a Stable, Dedicated Exit Node on a Cheap VPS for Under $20: Deploying VLESS + REALITY and Tuning BBR - frency.me - RSS" href="/en/rss.xml"><!-- icon --><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" href="/favicon.png"><link rel="shortcut icon" href="/favicon.ico"><link rel="icon" sizes="192x192" href="/android-icon.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="color-scheme" content="light dark"><script>
+      (() => {
+        const saved = localStorage.getItem("theme");
+        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const isDark = saved === "dark" || (!saved && prefersDark);
+        if (isDark) {
+          document.documentElement.dataset.theme = "dark";
+          document.documentElement.classList.add("dark");
+        } else {
+          document.documentElement.dataset.theme = "light";
+          document.documentElement.classList.remove("dark");
+        }
+      })();
+    </script><!-- OGP --><meta property="og:type" content="website"><meta property="og:title" content="Building a Stable, Dedicated Exit Node on a Cheap VPS for Under $20: Deploying VLESS + REALITY and Tuning BBR - frency.me"><meta property="og:site_name" content="frency.me"><meta property="og:description" content="How I turned a cheap US East VPS that costs under $20 a year into a stable self-hosted exit node: adding an upstream relay plus VLESS/REALITY to fix dropped direct connections, then digging through sysctl and enabling BBR + fq with larger buffers to bring upload speed back from 0.26 Mbps to 3.27 Mbps."><meta property="og:image" content="https://zhangyuliang1994.github.io/ogp.png"><meta property="og:url" content="https://zhangyuliang1994.github.io/en/blog/vps-vless-reality-bbr/"><meta property="og:locale" content="en"><meta name="twitter:card" content="summary"><meta name="twitter:site" content="@zhangyuliang1994"><!-- External Resource --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" fetchpriority="high" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=LXGW+WenKai:wght@400;700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=LXGW+WenKai:wght@400;700&display=swap" media="print" onload="this.media='all'"><link rel="preload" as="style" fetchpriority="high" href="https://fonts.googleapis.com/icon?family=Material+Icons+Sharp&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons+Sharp&display=swap" media="print" onload="this.media='all'"><style>body{ font-family: "Noto Sans", sans-serif; }</style><link rel="stylesheet" href="/_astro/_id_.Ct8uDLWR.css">
+<style>.twikoo-wrap{margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--border, var(--color-border))}.twikoo-title{font-size:1.15rem;font-weight:700;margin-bottom:1rem;color:var(--text-primary)}.twikoo-title:before{content:"";display:inline-block;width:.5em;height:.5em;margin-right:.5em;background:var(--accent);transform:rotate(45deg);vertical-align:middle}.twikoo-wrap .twikoo{color:var(--text-primary)}.twikoo-wrap .el-button--primary{background-color:var(--accent)!important;border-color:var(--accent)!important}.twikoo-wrap .tk-comments a,.twikoo-wrap .tk-action-link,.twikoo-wrap .tk-admin-config svg,.twikoo-wrap .tk-comments-title svg{color:var(--accent)}.twikoo-wrap .el-textarea__inner,.twikoo-wrap .el-input__inner{background:var(--bg-surface, transparent);color:var(--text-primary);border-color:var(--border)}.twikoo-wrap .el-textarea__inner:focus,.twikoo-wrap .el-input__inner:focus{border-color:var(--accent)}.twikoo-wrap .tk-meta-input .el-input-group__prepend{background:var(--bg-muted, transparent);color:var(--text-secondary);border-color:var(--border)}.twikoo-wrap .tk-time,.twikoo-wrap .tk-comments-count{color:var(--text-muted)}.twikoo-wrap .tk-row-actions-start .tk-submit-action-icon:not(.OwO),.twikoo-wrap .tk-row-actions-start input[type=file]{display:none!important}
+</style></head> <body> <header class="site-header" data-astro-cid-3ef6ksr2> <div class="header-inner" data-astro-cid-3ef6ksr2> <!-- Brand --> <a class="brand" href="/en/" aria-label="frency.me" data-astro-cid-3ef6ksr2> <span class="brand-seal" aria-hidden="true" data-astro-cid-3ef6ksr2>XF</span> <span class="brand-name" data-astro-cid-3ef6ksr2>frency.me</span> </a> <!-- Desktop Navigation --> <nav class="desktop-nav" aria-label="Primary navigation" data-astro-cid-3ef6ksr2> <a href="/en/blog/" class="active" aria-current="page" data-astro-cid-3ef6ksr2> Blog </a><a href="/en/books/" data-astro-cid-3ef6ksr2> Reading </a><a href="/en/projects/" data-astro-cid-3ef6ksr2> Projects </a><a href="/en/categories/" data-astro-cid-3ef6ksr2> Categories </a><a href="/en/friends/" data-astro-cid-3ef6ksr2> Friends </a><a href="/en/guestbook/" data-astro-cid-3ef6ksr2> Guestbook </a><a href="/en/about/" data-astro-cid-3ef6ksr2> About </a> </nav> <!-- Header Tools: Language Switcher Capsule & Theme Toggle --> <div class="header-tools" data-astro-cid-3ef6ksr2> <a href="/zh-cn/blog/vps-vless-reality-bbr/" class="lang-pill" title="切换至中文" aria-label="切换至中文" data-astro-cid-3ef6ksr2> <span data-astro-cid-3ef6ksr2>中</span> <span class="sep" data-astro-cid-3ef6ksr2>/</span> <span class="active" data-astro-cid-3ef6ksr2>EN</span> </a> <button class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle color theme" data-theme-toggle data-astro-cid-x3pjskd3> <span class="material-icons-sharp theme-light" aria-hidden="true" data-astro-cid-x3pjskd3>light_mode</span> <span class="material-icons-sharp theme-dark" aria-hidden="true" data-astro-cid-x3pjskd3>dark_mode</span> </button> <script>
+  document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const root = document.documentElement;
+      const current = root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      const next = current === "dark" ? "light" : "dark";
+      root.dataset.theme = next;
+      if (next === "dark") {
+        root.classList.add("dark");
+      } else {
+        root.classList.remove("dark");
+      }
+      localStorage.setItem("theme", next);
+    });
+  });
+</script>  <!-- Mobile menu trigger --> <details class="mobile-menu" data-astro-cid-3ef6ksr2> <summary aria-label="Open navigation" data-astro-cid-3ef6ksr2> <span class="material-icons-sharp" aria-hidden="true" data-astro-cid-3ef6ksr2>menu</span> </summary> <div class="mobile-panel" data-astro-cid-3ef6ksr2> <nav aria-label="Mobile navigation" data-astro-cid-3ef6ksr2> <a href="/en/blog/" class="active" aria-current="page" data-astro-cid-3ef6ksr2> Blog </a><a href="/en/books/" data-astro-cid-3ef6ksr2> Reading </a><a href="/en/projects/" data-astro-cid-3ef6ksr2> Projects </a><a href="/en/categories/" data-astro-cid-3ef6ksr2> Categories </a><a href="/en/friends/" data-astro-cid-3ef6ksr2> Friends </a><a href="/en/guestbook/" data-astro-cid-3ef6ksr2> Guestbook </a><a href="/en/about/" data-astro-cid-3ef6ksr2> About </a> </nav> <div class="mobile-tools" data-astro-cid-3ef6ksr2> <a href="/zh-cn/blog/vps-vless-reality-bbr/" class="lang-pill mobile-lang-pill" title="切换至中文" data-astro-cid-3ef6ksr2> <span data-astro-cid-3ef6ksr2>中</span> <span class="sep" data-astro-cid-3ef6ksr2>/</span> <span class="active" data-astro-cid-3ef6ksr2>EN</span> </a> </div> </div> </details> </div> </div> </header>  <main class="l-main l-content-article">  <div class="mx-auto max-w-[1120px] py-4 sm:py-6"> <div class="grid grid-cols-1 gap-12 xl:grid-cols-[minmax(0,740px)_250px]"> <!-- Left main reading column (740px golden reading width) --> <main class="min-w-0"> <!-- 1. Top Meta Row --> <div class="mb-3.5 flex flex-wrap items-center gap-2.5 font-mono-tabular text-[13.5px] text-[var(--text-muted)]"> <a href="/en/blog/" class="inline-flex items-center gap-1 text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors"> <span>←</span> <span>Blog</span> </a> <span class="text-[var(--border-strong)]">/</span> <time datetime="2026-12-18T00:00:00.000Z" class="flex items-center gap-1.5"> <span>Dec 18, 2026</span> </time>  <span class="text-[var(--border-strong)]">·</span> <a href="/en/categories/Tech Sharing/" class="text-[var(--accent)] hover:underline">
+#Tech Sharing </a>   <span class="text-[var(--border-strong)]">·</span> <span>40 min read</span>  </div> <!-- 2. H1 Title --> <h1 class="mb-6 text-[27px] sm:text-[34px] font-bold leading-[1.38] text-[var(--text-primary)] font-serif tracking-tight"> Building a Stable, Dedicated Exit Node on a Cheap VPS for Under $20: Deploying VLESS + REALITY and Tuning BBR </h1> <!-- 3. Abstract Callout Box --> <blockquote class="mb-8 rounded-r-md border-l-[3px] border-[var(--accent)] bg-[var(--bg-muted)] px-5 py-4 text-[15.5px] leading-[1.78] text-[var(--text-secondary)] shadow-sm"> How I turned a cheap US East VPS that costs under $20 a year into a stable self-hosted exit node: adding an upstream relay plus VLESS/REALITY to fix dropped direct connections, then digging through sysctl and enabling BBR + fq with larger buffers to bring upload speed back from 0.26 Mbps to 3.27 Mbps. </blockquote> <!-- Mobile Collapsible Table of Contents (< 1280px) --> <details class="xl:hidden mb-8 rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] p-3.5 text-sm"> <summary class="cursor-pointer font-medium text-[var(--text-primary)] flex items-center justify-between list-none"> <span class="flex items-center gap-2"> <span class="material-icons-sharp text-[1.1em] text-[var(--accent)]">toc</span> <span>Table of Contents</span> </span> <span class="text-xs text-[var(--text-muted)] font-mono-tabular">(17)</span> </summary> <ul class="mt-3 space-y-2 border-t border-[var(--border)] pt-3 text-[14px] text-[var(--text-secondary)]"> <li class> <a href="#1-architecture-upstream-relay--self-hosted-exit" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> 1. Architecture: Upstream Relay + Self-Hosted Exit </a> </li><li class> <a href="#2-server-deployment-installing-and-configuring-xray-core" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> 2. Server Deployment: Installing and Configuring Xray-core </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#1-install-xray-core" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> 1. Install Xray-core </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#2-generate-the-authentication-parameters" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> 2. Generate the Authentication Parameters </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#3-write-the-server-configuration" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> 3. Write the Server Configuration </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#4-set-permissions-open-the-firewall-and-start" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> 4. Set Permissions, Open the Firewall, and Start </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#5-client-import-and-proxy-chain-setup" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> 5. Client Import and Proxy Chain Setup </a> </li><li class> <a href="#3-troubleshooting-why-was-upload-only-026-mbps-right-after-setup" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> 3. Troubleshooting: Why Was Upload Only 0.26 Mbps Right After Setup? </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#1-first-check-vps-load-and-the-network-interface" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> 1. First, Check VPS Load and the Network Interface </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#2-next-test-the-vpss-own-direct-outbound-connectivity" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> 2. Next, Test the VPS’s Own Direct Outbound Connectivity </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#3-check-the-kernel-network-parameters-and-find-the-root-cause" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> 3. Check the Kernel Network Parameters and Find the Root Cause </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#4-while-at-it-check-whether-the-upstream-node-takes-a-detour" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> 4. While at It, Check Whether the Upstream Node Takes a Detour </a> </li><li class> <a href="#4-kernel-tuning-enabling-bbr--fq-and-increasing-tcp-buffers" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> 4. Kernel Tuning: Enabling BBR + fq and Increasing TCP Buffers </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#1-load-the-bbr-module-and-enable-it-at-boot" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> 1. Load the BBR Module and Enable It at Boot </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#2-write-the-sysctl-tuning-configuration" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> 2. Write the sysctl Tuning Configuration </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#3-apply-without-rebooting-and-verify" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> 3. Apply Without Rebooting and Verify </a> </li><li class> <a href="#5-before-and-after-test-comparison-and-summary" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> 5. Before-and-After Test Comparison and Summary </a> </li> </ul> </details> <!-- 4. 16:9 Cover Image --> <figure class="my-8 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg-muted)]"> <img src="/_astro/cover.D2X2XGUp_ZI5gfm.webp" alt="Building a Stable, Dedicated Exit Node on a Cheap VPS for Under $20: Deploying VLESS + REALITY and Tuning BBR" loading="eager" fetchpriority="high" decoding="async" width="1200" height="675" class="aspect-[16/9] w-full object-cover"> </figure> <!-- 5. MDX Article Body --> <article class="prose-custom max-w-none text-[var(--text-primary)]">  <p>I have a cheap KVM VPS on the US East Coast that costs less than $20 a year. It comes with 2 vCPUs and 2.5 GB of memory, and runs Ubuntu 24.04.</p>
+<p>My needs are pretty clear. I want a stable, dedicated US exit IP, mainly for accessing various AI services and overseas sites, so I can avoid the shared IPs of public nodes that are used by thousands of people and constantly trigger risk controls or CAPTCHAs. At the same time, it shouldn’t be too laggy: at the very least, looking things up, writing code, and transferring files day to day should feel smooth.</p>
+<p>But I had hit quite a few pitfalls on this machine before. Early on I tried direct UDP protocols like WireGuard and Hysteria2. They were fine right after connecting, but a cheap data center on ordinary routes is simply too unstable for cross-border direct connections. After a few hours of use, traffic would often drop for no apparent reason, or fluctuate during evening peak hours until it was nearly unusable.</p>
+<p>After going around in circles, I changed my approach: <strong>instead of expecting a cheap VPS to handle cross-border transport directly, I downgraded it to a “pure exit node”</strong>, put a stable relay node in front of it, and then tuned the VPS’s kernel network parameters. With the whole setup running, stability is on a completely different level.</p>
+<p>This post is a complete record of the setup, troubleshooting, and kernel tuning process.</p>
+<h2 id="1-architecture-upstream-relay--self-hosted-exit">1. Architecture: Upstream Relay + Self-Hosted Exit</h2>
+<p>The earlier instability of direct connections came down to mixing two jobs together: this cheap VPS was expected to handle both the “cross-border link from mainland China to overseas” and a “clean US exit IP.” But a data center that costs under $20 a year usually has mediocre international and return-to-China routes, so dropped cross-border UDP connections were only a matter of time.</p>
+<p>Once the responsibilities are separated, the path becomes a standard proxy chain:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="text"><code><span class="line"><span>Local client ──▶ Upstream relay node (e.g. Hong Kong) ──▶ Self-hosted US East VPS (exit) ──▶ Target website</span></span></code></pre>
+<ul>
+<li><strong>Upstream node</strong>: only responsible for the “mainland China → overseas” leg. Pick a Hong Kong relay node with low latency and no packet loss to keep the first hop stable.</li>
+<li><strong>Self-hosted VPS (exit node)</strong>: only responsible for the final outbound hop, exposing a dedicated US IP of your own.</li>
+</ul>
+<p>For the exit protocol, I ended up using <strong>VLESS + TCP + XTLS-Vision + REALITY</strong>, for very practical reasons:</p>
+<ol>
+<li><strong>TCP offers the best compatibility</strong>: many upstream relay nodes handle UDP forwarding poorly, or even drop or throttle it outright; running the exit leg over TCP basically avoids pitfalls at the forwarding layer.</li>
+<li><strong>No domain or TLS certificate needed</strong>: REALITY can borrow the TLS fingerprint of a target site directly, saving you from buying a domain, configuring certificates, and renewing them.</li>
+<li><strong>A separate high port that doesn’t compete for 443</strong>: this VPS was already running Nginx and other services occupying port <code>443</code>, so REALITY simply listens on a separate high port (for example <code>24443</code>), completely isolated from existing services, with no interference either way.</li>
+<li><strong>Camouflage and flow control</strong>: I chose <code>www.microsoft.com</code> as the SNI, together with <code>xtls-rprx-vision</code> flow control to reduce fingerprint exposure.</li>
+</ol>
+<h2 id="2-server-deployment-installing-and-configuring-xray-core">2. Server Deployment: Installing and Configuring Xray-core</h2>
+<h3 id="1-install-xray-core">1. Install Xray-core</h3>
+<p>Just use the official install script:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">bash</span><span style="color:#79B8FF"> -c</span><span style="color:#9ECBFF"> &quot;$(</span><span style="color:#B392F0">curl</span><span style="color:#79B8FF"> -L</span><span style="color:#9ECBFF"> https://github.com/XTLS/Xray-install/raw/main/install-release.sh)&quot;</span><span style="color:#9ECBFF"> @</span><span style="color:#9ECBFF"> install</span></span></code></pre>
+<p>After installation, run <code>xray version</code> to confirm the version is fine.</p>
+<h3 id="2-generate-the-authentication-parameters">2. Generate the Authentication Parameters</h3>
+<p>Deploying VLESS + REALITY requires three random parameters: a UUID, an X25519 key pair, and a ShortId. Generate them directly on the VPS:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6A737D"># Generate a UUID</span></span>
+<span class="line"><span style="color:#B392F0">xray</span><span style="color:#9ECBFF"> uuid</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D"># Generate an X25519 key pair (Private key goes on the server, Public key goes to the client)</span></span>
+<span class="line"><span style="color:#B392F0">xray</span><span style="color:#9ECBFF"> x25519</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#6A737D"># Generate an 8-byte hexadecimal shortId</span></span>
+<span class="line"><span style="color:#B392F0">openssl</span><span style="color:#9ECBFF"> rand</span><span style="color:#79B8FF"> -hex</span><span style="color:#79B8FF"> 8</span></span></code></pre>
+<p>Write down the generated <code>UUID</code>, <code>Private key</code>, <code>Public key</code>, and <code>shortId</code> first; you’ll need them below when writing the config and assembling the client link.</p>
+<h3 id="3-write-the-server-configuration">3. Write the Server Configuration</h3>
+<p>Edit <code>/usr/local/etc/xray/config.json</code>, replacing the placeholders in angle brackets with the values you just generated:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  &quot;log&quot;</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">    &quot;loglevel&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;warning&quot;</span></span>
+<span class="line"><span style="color:#E1E4E8">  },</span></span>
+<span class="line"><span style="color:#79B8FF">  &quot;inbounds&quot;</span><span style="color:#E1E4E8">: [</span></span>
+<span class="line"><span style="color:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#79B8FF">      &quot;listen&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;0.0.0.0&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      &quot;port&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">24443</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      &quot;protocol&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;vless&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      &quot;settings&quot;</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">        &quot;clients&quot;</span><span style="color:#E1E4E8">: [</span></span>
+<span class="line"><span style="color:#E1E4E8">          {</span></span>
+<span class="line"><span style="color:#79B8FF">            &quot;id&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;&lt;YOUR_UUID&gt;&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">            &quot;flow&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;xtls-rprx-vision&quot;</span></span>
+<span class="line"><span style="color:#E1E4E8">          }</span></span>
+<span class="line"><span style="color:#E1E4E8">        ],</span></span>
+<span class="line"><span style="color:#79B8FF">        &quot;decryption&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;none&quot;</span></span>
+<span class="line"><span style="color:#E1E4E8">      },</span></span>
+<span class="line"><span style="color:#79B8FF">      &quot;streamSettings&quot;</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">        &quot;network&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;tcp&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">        &quot;security&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;reality&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">        &quot;realitySettings&quot;</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">          &quot;show&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">false</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">          &quot;dest&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;www.microsoft.com:443&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">          &quot;xver&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">          &quot;serverNames&quot;</span><span style="color:#E1E4E8">: [</span></span>
+<span class="line"><span style="color:#9ECBFF">            &quot;www.microsoft.com&quot;</span></span>
+<span class="line"><span style="color:#E1E4E8">          ],</span></span>
+<span class="line"><span style="color:#79B8FF">          &quot;privateKey&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;&lt;YOUR_PRIVATE_KEY&gt;&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">          &quot;shortIds&quot;</span><span style="color:#E1E4E8">: [</span></span>
+<span class="line"><span style="color:#9ECBFF">            &quot;&lt;YOUR_SHORT_ID&gt;&quot;</span></span>
+<span class="line"><span style="color:#E1E4E8">          ]</span></span>
+<span class="line"><span style="color:#E1E4E8">        }</span></span>
+<span class="line"><span style="color:#E1E4E8">      }</span></span>
+<span class="line"><span style="color:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#E1E4E8">  ],</span></span>
+<span class="line"><span style="color:#79B8FF">  &quot;outbounds&quot;</span><span style="color:#E1E4E8">: [</span></span>
+<span class="line"><span style="color:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#79B8FF">      &quot;protocol&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;freedom&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      &quot;tag&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;direct&quot;</span></span>
+<span class="line"><span style="color:#E1E4E8">    },</span></span>
+<span class="line"><span style="color:#E1E4E8">    {</span></span>
+<span class="line"><span style="color:#79B8FF">      &quot;protocol&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;blackhole&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      &quot;tag&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;block&quot;</span></span>
+<span class="line"><span style="color:#E1E4E8">    }</span></span>
+<span class="line"><span style="color:#E1E4E8">  ]</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre>
+<h3 id="4-set-permissions-open-the-firewall-and-start">4. Set Permissions, Open the Firewall, and Start</h3>
+<p>Since the config file contains the private key, tighten its owner and permissions while you’re at it, then open <code>24443/tcp</code> and enable the service at boot:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">chown</span><span style="color:#9ECBFF"> root:xray</span><span style="color:#9ECBFF"> /usr/local/etc/xray/config.json</span></span>
+<span class="line"><span style="color:#B392F0">chmod</span><span style="color:#79B8FF"> 640</span><span style="color:#9ECBFF"> /usr/local/etc/xray/config.json</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B392F0">ufw</span><span style="color:#9ECBFF"> allow</span><span style="color:#9ECBFF"> 24443/tcp</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B392F0">systemctl</span><span style="color:#9ECBFF"> enable</span><span style="color:#79B8FF"> --now</span><span style="color:#9ECBFF"> xray</span></span>
+<span class="line"><span style="color:#B392F0">systemctl</span><span style="color:#9ECBFF"> status</span><span style="color:#9ECBFF"> xray</span></span></code></pre>
+<p>If you see <code>active (running)</code> with no errors, the server side is up.</p>
+<h3 id="5-client-import-and-proxy-chain-setup">5. Client Import and Proxy Chain Setup</h3>
+<p>Assemble a <code>vless://</code> share link from the template below (note that <code>pbk</code> takes the <strong>Public key</strong> used by the client, not the server’s private key):</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="text"><code><span class="line"><span>vless://&lt;YOUR_UUID&gt;@&lt;YOUR_VPS_IP&gt;:24443?encryption=none&amp;flow=xtls-rprx-vision&amp;security=reality&amp;sni=www.microsoft.com&amp;fp=chrome&amp;pbk=&lt;YOUR_PUBLIC_KEY&gt;&amp;sid=&lt;YOUR_SHORT_ID&gt;&amp;type=tcp#US-Landing</span></span></code></pre>
+<p>Using Shadowrocket, the client I usually use, as an example:</p>
+<ol>
+<li>Import the link above into Shadowrocket to create the exit node.</li>
+<li>Open the details page of this node, find <strong>“Proxy Through”</strong> (代理通过), and select your upstream relay node (for example, a Hong Kong node).</li>
+<li>Select this exit node and connect, then open <code>ip.sb</code> or run <code>curl ip.sb</code> to check the exit IP. Once you confirm it has changed to your VPS’s US IP, the proxy chain is working.</li>
+</ol>
+<h2 id="3-troubleshooting-why-was-upload-only-026-mbps-right-after-setup">3. Troubleshooting: Why Was Upload Only 0.26 Mbps Right After Setup?</h2>
+<p>The node was working, but the first speed tests were disappointing:</p>
+<ul>
+<li><strong>Speedtest</strong>: download <code>11.18 Mbps</code>, upload a pitiful <code>0.26 Mbps</code>, latency <code>447 ms</code>.</li>
+<li><strong>Cloudflare speed test</strong>: download <code>27.8 Mbps</code>, upload <code>1.05 Mbps</code>, latency <code>648 ms</code>, jitter as high as <code>531 ms</code>, and the download curve ramped up very slowly, taking several seconds before the speed gradually climbed.</li>
+</ul>
+<p>Download was barely acceptable, but with <code>0.26 Mbps</code> upload and <code>531 ms</code> jitter, sending a slightly larger request or uploading an image caused noticeable lag. Where was the problem? I checked layer by layer, from the bottom up.</p>
+<h3 id="1-first-check-vps-load-and-the-network-interface">1. First, Check VPS Load and the Network Interface</h3>
+<p>I first ruled out an overloaded machine or an abnormal network interface:</p>
+<ul>
+<li>System load was only <code>0.03</code>, with <code>1.5 GiB</code> of available memory, so nothing was under strain.</li>
+<li>The <code>eth0</code> interface statistics showed zero packet loss.</li>
+</ul>
+<h3 id="2-next-test-the-vpss-own-direct-outbound-connectivity">2. Next, Test the VPS’s Own Direct Outbound Connectivity</h3>
+<p>Next, I tested network quality from the VPS itself directly to Cloudflare, to see whether the data center’s own bandwidth was the weak link:</p>
+<ul>
+<li>From the machine to Cloudflare, download was about <code>145 Mbps</code> and upload about <code>162 Mbps</code>.</li>
+<li><code>ping 1.1.1.1</code> averaged <code>12.9 ms</code>, with zero packet loss.</li>
+</ul>
+<p>This step is crucial: it directly proved that <strong>the VPS’s own network and the data center bandwidth were perfectly fine</strong>, so the bottleneck was neither the hardware nor the data center’s outbound link.</p>
+<h3 id="3-check-the-kernel-network-parameters-and-find-the-root-cause">3. Check the Kernel Network Parameters and Find the Root Cause</h3>
+<p>Since both the machine and the bandwidth were healthy, the most likely culprit was that the operating system’s TCP stack parameters had never been tuned for a high-latency link. A quick look with <code>sysctl</code> confirmed it: everything was at Ubuntu 24.04 defaults:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">sysctl</span><span style="color:#9ECBFF"> net.ipv4.tcp_congestion_control</span></span>
+<span class="line"><span style="color:#6A737D"># cubic (tcp_bbr not loaded)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B392F0">sysctl</span><span style="color:#9ECBFF"> net.core.default_qdisc</span></span>
+<span class="line"><span style="color:#6A737D"># pfifo_fast</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B392F0">sysctl</span><span style="color:#9ECBFF"> net.core.rmem_max</span><span style="color:#9ECBFF"> net.core.wmem_max</span></span>
+<span class="line"><span style="color:#6A737D"># 212992 (about 208 KB)</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#B392F0">sysctl</span><span style="color:#9ECBFF"> net.ipv4.tcp_mtu_probing</span></span>
+<span class="line"><span style="color:#6A737D"># 0</span></span></code></pre>
+<p>The root cause became clear right away.</p>
+<p>On a high-latency cross-border path like “mainland China → Hong Kong → US East” with more than 200 ms of latency, the <strong>BDP (bandwidth-delay product) is relatively large</strong>. Ubuntu’s default <code>cubic</code> congestion control algorithm judges congestion based on packet loss, and combined with a receive/send buffer limit of only <code>208 KB</code>, even slight jitter or occasional packet loss on the transoceanic link causes <code>cubic</code> to sharply halve the sending window, while the small buffers strictly cap the amount of data in flight. The result: <strong>upload speed is locked at a few hundred Kbps, and download speed ramps up extremely slowly</strong>.</p>
+<h3 id="4-while-at-it-check-whether-the-upstream-node-takes-a-detour">4. While at It, Check Whether the Upstream Node Takes a Detour</h3>
+<p>There’s also a handy little trick from the troubleshooting process: if you turn on logging or simply look at <code>journalctl -u xray</code> and watch the source IPs connecting to the VPS, you can tell whether your upstream node is quietly taking an extra detour.</p>
+<p>For example, some relay nodes route their outbound traffic through Cloudflare WARP, so requests go from Hong Kong to another region before reaching your US East VPS, adding tens to hundreds of milliseconds of latency for nothing. If the inbound source IPs look unusual, switching to a cleaner upstream node can also shave off some latency.</p>
+<h2 id="4-kernel-tuning-enabling-bbr--fq-and-increasing-tcp-buffers">4. Kernel Tuning: Enabling BBR + fq and Increasing TCP Buffers</h2>
+<p>Once the cause was clear, the fix was straightforward: switch to <strong>BBR congestion control</strong>, which suits high-latency long fat pipes, plus <strong>fq queue scheduling</strong>, raise the TCP receive/send buffer limits to 16 MB, and enable MTU probing to avoid fragmentation-related packet loss.</p>
+<h3 id="1-load-the-bbr-module-and-enable-it-at-boot">1. Load the BBR Module and Enable It at Boot</h3>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">modprobe</span><span style="color:#9ECBFF"> tcp_bbr</span></span>
+<span class="line"><span style="color:#79B8FF">echo</span><span style="color:#9ECBFF"> &quot;tcp_bbr&quot;</span><span style="color:#F97583"> &gt;</span><span style="color:#9ECBFF"> /etc/modules-load.d/bbr.conf</span></span></code></pre>
+<h3 id="2-write-the-sysctl-tuning-configuration">2. Write the sysctl Tuning Configuration</h3>
+<p>Create <code>/etc/sysctl.d/99-tcp-bbr.conf</code>:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">cat</span><span style="color:#F97583"> &lt;&lt;</span><span style="color:#9ECBFF">&#39;EOF&#39;</span><span style="color:#F97583"> &gt;</span><span style="color:#9ECBFF"> /etc/sysctl.d/99-tcp-bbr.conf</span></span>
+<span class="line"><span style="color:#9ECBFF">net.core.default_qdisc = fq</span></span>
+<span class="line"><span style="color:#9ECBFF">net.ipv4.tcp_congestion_control = bbr</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#9ECBFF">net.core.rmem_max = 16777216</span></span>
+<span class="line"><span style="color:#9ECBFF">net.core.wmem_max = 16777216</span></span>
+<span class="line"><span style="color:#9ECBFF">net.ipv4.tcp_rmem = 4096 131072 16777216</span></span>
+<span class="line"><span style="color:#9ECBFF">net.ipv4.tcp_wmem = 4096 65536 16777216</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#9ECBFF">net.ipv4.tcp_mtu_probing = 1</span></span>
+<span class="line"><span style="color:#9ECBFF">EOF</span></span></code></pre>
+<h3 id="3-apply-without-rebooting-and-verify">3. Apply Without Rebooting and Verify</h3>
+<p>Use <code>sysctl -p</code> to apply the configuration immediately. <strong>No VPS reboot is needed</strong>, and it won’t affect other services running on the machine:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">sysctl</span><span style="color:#79B8FF"> -p</span><span style="color:#9ECBFF"> /etc/sysctl.d/99-tcp-bbr.conf</span></span></code></pre>
+<p>Then confirm that the BBR module and the parameters have actually taken effect:</p>
+<pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">lsmod</span><span style="color:#F97583"> |</span><span style="color:#B392F0"> grep</span><span style="color:#9ECBFF"> bbr</span></span>
+<span class="line"><span style="color:#B392F0">sysctl</span><span style="color:#9ECBFF"> net.core.default_qdisc</span><span style="color:#9ECBFF"> net.ipv4.tcp_congestion_control</span><span style="color:#9ECBFF"> net.core.rmem_max</span><span style="color:#9ECBFF"> net.core.wmem_max</span></span></code></pre>
+<p>If you see that <code>tcp_bbr</code> is loaded, and <code>default_qdisc = fq</code>, <code>tcp_congestion_control = bbr</code>, and <code>rmem_max / wmem_max = 16777216</code>, the settings are in effect.</p>
+<blockquote>
+<p><strong>Note</strong>: after the kernel parameters take effect, remember to <strong>disconnect and reconnect once</strong> in the client (for example, Shadowrocket) so that newly established TCP connections use BBR and the new buffer settings; otherwise old connections will keep running with the previous parameters.</p>
+</blockquote>
+<h2 id="5-before-and-after-test-comparison-and-summary">5. Before-and-After Test Comparison and Summary</h2>
+<p>After reconnecting, I ran the same two speed test tools again, and the change was very noticeable:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Speed Test</th><th>Metric</th><th>Before (cubic + default buffers)</th><th>After (BBR + fq + 16MB buffers)</th><th>Change</th></tr></thead><tbody><tr><td>Speedtest</td><td>Download</td><td>11.18 Mbps</td><td>14.82 Mbps</td><td>Up about 33%</td></tr><tr><td>Speedtest</td><td>Upload</td><td>0.26 Mbps</td><td>3.27 Mbps</td><td><strong>12x+ improvement</strong></td></tr><tr><td>Speedtest</td><td>Latency</td><td>447 ms</td><td>246 ms (loaded latency 255 / 272 ms)</td><td>Down about 45%</td></tr><tr><td>Cloudflare</td><td>Download</td><td>27.8 Mbps (very slow ramp-up)</td><td>26 Mbps (noticeably faster ramp-up)</td><td>More stable start</td></tr><tr><td>Cloudflare</td><td>Upload</td><td>1.05 Mbps</td><td>2.52 Mbps</td><td><strong>More than doubled</strong></td></tr><tr><td>Cloudflare</td><td>Latency</td><td>648 ms</td><td>420 ms</td><td>Down about 35%</td></tr><tr><td>Cloudflare</td><td>Jitter</td><td>531 ms</td><td>269 ms</td><td><strong>Cut in half</strong></td></tr></tbody></table>
+<p>A few takeaways from actual use:</p>
+<ol>
+<li><strong>The improvements in upload and jitter are the most noticeable</strong>: before, sending an image on a web page or transferring something in the terminal was painfully slow. After enabling BBR + fq + 16MB buffers, Speedtest upload jumped straight from <code>0.26 Mbps</code> to <code>3.27 Mbps</code>, and Cloudflare jitter was cut in half. Everyday web browsing, using AI tools, and writing code are now very smooth.</li>
+<li><strong>The proxy chain revived the cheap VPS</strong>: a machine that costs under $20 a year really isn’t up to much as a direct connection, but letting it act only as an exit node, together with VLESS + REALITY over TCP, gives me a dedicated US IP and finally puts an end to the connections dropping every few hours.</li>
+<li><strong>On the physical limit of latency</strong>: the optimized <code>~246 ms</code> is basically close to the physical round-trip floor of the “mainland China → Hong Kong → US East” path. There’s not much more to squeeze out at the software and kernel level; if I want to lower latency further in the future, the only options are moving to a US West data center or switching to a VPS with optimized routes.</li>
+</ol>  </article> <!-- Tags List --> <div class="mt-10 pt-6 border-t border-[var(--border)] flex flex-wrap items-center gap-2 font-mono-tabular text-xs"> <span class="text-[var(--text-muted)]">Tags:</span> <a href="/en/tags/VPS/" class="rounded bg-[var(--bg-muted)] px-2.5 py-1 text-[var(--text-secondary)] hover:bg-[var(--accent-subtle)] hover:text-[var(--accent)] transition-colors">
+#VPS </a><a href="/en/tags/Xray/" class="rounded bg-[var(--bg-muted)] px-2.5 py-1 text-[var(--text-secondary)] hover:bg-[var(--accent-subtle)] hover:text-[var(--accent)] transition-colors">
+#Xray </a><a href="/en/tags/VLESS/" class="rounded bg-[var(--bg-muted)] px-2.5 py-1 text-[var(--text-secondary)] hover:bg-[var(--accent-subtle)] hover:text-[var(--accent)] transition-colors">
+#VLESS </a><a href="/en/tags/REALITY/" class="rounded bg-[var(--bg-muted)] px-2.5 py-1 text-[var(--text-secondary)] hover:bg-[var(--accent-subtle)] hover:text-[var(--accent)] transition-colors">
+#REALITY </a><a href="/en/tags/BBR/" class="rounded bg-[var(--bg-muted)] px-2.5 py-1 text-[var(--text-secondary)] hover:bg-[var(--accent-subtle)] hover:text-[var(--accent)] transition-colors">
+#BBR </a><a href="/en/tags/Linux/" class="rounded bg-[var(--bg-muted)] px-2.5 py-1 text-[var(--text-secondary)] hover:bg-[var(--accent-subtle)] hover:text-[var(--accent)] transition-colors">
+#Linux </a><a href="/en/tags/Network Tuning/" class="rounded bg-[var(--bg-muted)] px-2.5 py-1 text-[var(--text-secondary)] hover:bg-[var(--accent-subtle)] hover:text-[var(--accent)] transition-colors">
+#Network Tuning </a> </div> <section class="twikoo-wrap" aria-label="Comments"> <h2 class="twikoo-title">Comments</h2> <div id="tcomment" data-lang="en"></div> </section> <script src="https://cdn.jsdelivr.net/npm/twikoo@1.6.44/dist/twikoo.min.js" defer></script> <script>
+  window.addEventListener("load", function () {
+    var el = document.getElementById("tcomment");
+    if (!el || !window.twikoo) return;
+    twikoo.init({ envId: "https://twikoo.frency.me", el: "#tcomment", path: location.pathname, lang: el.dataset.lang });
+  });
+</script>  <!-- Author Signature Card --> <div class="mt-12 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg-surface)] p-6 shadow-sm"> <div class="flex items-center gap-4"> <img src="/_astro/about-avatar.D6bA7Hec_1aFH8m.webp" alt="Frency" loading="lazy" decoding="async" fetchpriority="auto" width="56" height="56" class="h-14 w-14 rounded-full border border-[var(--border)] object-cover flex-shrink-0"> <div class="flex-1 min-w-0"> <div class="flex items-center gap-2"> <h3 class="text-base font-bold text-[var(--text-primary)]">Frency</h3>  <span class="text-xs font-mono-tabular text-[var(--text-muted)]">· @zhangyuliang1994</span> </div> <p class="mt-1 text-sm text-[var(--text-secondary)] line-clamp-2"> Backend engineer, building indie SaaS tools and digital gardens in public. </p> </div> </div> <div class="mt-4 pt-3 border-t border-[var(--border)] flex items-center justify-between text-xs font-mono-tabular text-[var(--text-muted)]"> <div class="flex items-center gap-3"> <a href="/en/rss.xml" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent)] transition-colors">RSS</a> <span>·</span> <a href="https://github.com/zhangyuliang1994" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent)] transition-colors">GitHub</a> <span>·</span> <a href="/en/about/" class="hover:text-[var(--accent)] transition-colors">About</a> </div> <a href="/en/ask/" class="text-[var(--accent)] font-semibold hover:underline"> Ask me anything → </a> </div> </div> </main> <!-- Right Sticky TOC Column (>= 1280px) --> <aside class="hidden xl:block"> <div class="sticky top-24 border-l border-[var(--border)] pl-5"> <h4 class="mb-3 font-mono-tabular text-[12.5px] font-semibold uppercase tracking-wider text-[var(--text-muted)]"> On This Page </h4> <ul class="space-y-2.5 text-[13.5px] text-[var(--text-secondary)] max-h-[calc(100vh-140px)] overflow-y-auto pr-2"> <li class> <a href="#1-architecture-upstream-relay--self-hosted-exit" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="1. Architecture: Upstream Relay + Self-Hosted Exit"> 1. Architecture: Upstream Relay + Self-Hosted Exit </a> </li><li class> <a href="#2-server-deployment-installing-and-configuring-xray-core" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="2. Server Deployment: Installing and Configuring Xray-core"> 2. Server Deployment: Installing and Configuring Xray-core </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#1-install-xray-core" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="1. Install Xray-core"> 1. Install Xray-core </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#2-generate-the-authentication-parameters" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="2. Generate the Authentication Parameters"> 2. Generate the Authentication Parameters </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#3-write-the-server-configuration" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="3. Write the Server Configuration"> 3. Write the Server Configuration </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#4-set-permissions-open-the-firewall-and-start" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="4. Set Permissions, Open the Firewall, and Start"> 4. Set Permissions, Open the Firewall, and Start </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#5-client-import-and-proxy-chain-setup" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="5. Client Import and Proxy Chain Setup"> 5. Client Import and Proxy Chain Setup </a> </li><li class> <a href="#3-troubleshooting-why-was-upload-only-026-mbps-right-after-setup" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="3. Troubleshooting: Why Was Upload Only 0.26 Mbps Right After Setup?"> 3. Troubleshooting: Why Was Upload Only 0.26 Mbps Right After Setup? </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#1-first-check-vps-load-and-the-network-interface" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="1. First, Check VPS Load and the Network Interface"> 1. First, Check VPS Load and the Network Interface </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#2-next-test-the-vpss-own-direct-outbound-connectivity" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="2. Next, Test the VPS’s Own Direct Outbound Connectivity"> 2. Next, Test the VPS’s Own Direct Outbound Connectivity </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#3-check-the-kernel-network-parameters-and-find-the-root-cause" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="3. Check the Kernel Network Parameters and Find the Root Cause"> 3. Check the Kernel Network Parameters and Find the Root Cause </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#4-while-at-it-check-whether-the-upstream-node-takes-a-detour" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="4. While at It, Check Whether the Upstream Node Takes a Detour"> 4. While at It, Check Whether the Upstream Node Takes a Detour </a> </li><li class> <a href="#4-kernel-tuning-enabling-bbr--fq-and-increasing-tcp-buffers" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="4. Kernel Tuning: Enabling BBR + fq and Increasing TCP Buffers"> 4. Kernel Tuning: Enabling BBR + fq and Increasing TCP Buffers </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#1-load-the-bbr-module-and-enable-it-at-boot" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="1. Load the BBR Module and Enable It at Boot"> 1. Load the BBR Module and Enable It at Boot </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#2-write-the-sysctl-tuning-configuration" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="2. Write the sysctl Tuning Configuration"> 2. Write the sysctl Tuning Configuration </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#3-apply-without-rebooting-and-verify" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="3. Apply Without Rebooting and Verify"> 3. Apply Without Rebooting and Verify </a> </li><li class> <a href="#5-before-and-after-test-comparison-and-summary" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="5. Before-and-After Test Comparison and Summary"> 5. Before-and-After Test Comparison and Summary </a> </li> </ul> </div> </aside> </div> </div>  </main> <footer class="site-footer" data-astro-cid-sz7xmlte> <div class="footer-inner l-content" data-astro-cid-sz7xmlte> <div class="footer-primary" data-astro-cid-sz7xmlte> <div class="footer-sign" data-astro-cid-sz7xmlte> <span class="footer-seal" aria-hidden="true" data-astro-cid-sz7xmlte>晓<br data-astro-cid-sz7xmlte>风</span> <span class="footer-colophon" data-astro-cid-sz7xmlte>Written slowly, in the misty rain of Nanjing.</span> </div> <div class="footer-tagline" data-astro-cid-sz7xmlte> Capture inspiration, cultivate thoughts </div> <div class="copy" data-astro-cid-sz7xmlte>
+©2024 - 2026 By frency </div> </div> <div class="footer-secondary" data-astro-cid-sz7xmlte> <ul class="locale-list" data-astro-cid-sz7xmlte><li><a href="/en/" onclick="localStorage.selectedLang = &#34;en&#34;" lang="en">English</a></li><li><a href="/zh-cn/" onclick="localStorage.selectedLang = &#34;zh-cn&#34;" lang="zh-cn">简体中文</a></li></ul> <div class="icp-info" data-astro-cid-sz7xmlte> <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" data-astro-cid-sz7xmlte>苏ICP备2023046043号-3</a> </div> </div> </div> </footer>  <back-to-top class="back-to-top" hidden="true" data-astro-cid-wlspcwf4="true"> <button type="button" aria-label="Back to top" title="Back to top" data-astro-cid-wlspcwf4> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-wlspcwf4> <path d="m18 15-6-6-6 6" data-astro-cid-wlspcwf4></path> </svg> </button> </back-to-top>  <script type="module">class e extends HTMLElement{constructor(){super();const o=this.querySelector("button"),t=()=>{window.scrollY>350?(this.classList.add("show"),this.removeAttribute("hidden")):this.classList.remove("show")},s=()=>{window.scrollTo({top:0,behavior:"smooth"})};window.addEventListener("scroll",t,{passive:!0}),o?.addEventListener("click",s),t()}}customElements.get("back-to-top")||customElements.define("back-to-top",e);</script>  </body> </html> <script type="module" src="/_astro/PostLayout.astro_astro_type_script_index_0_lang.DZeQi8x4.js"></script>
