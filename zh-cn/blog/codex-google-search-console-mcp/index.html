@@ -1,0 +1,296 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="UTF-8"><title>Google Search Console MCP 能查什么？两个接口，八种用法 - xiaofeng.show</title><meta name="description" content="我把 Google Search Console 接到了 Codex，查了下它开放的全部接口。从列出站点和权限，到查页面、关键词、品牌词和 AI 搜索点击，文中有可直接用的提问示例、参数表和个人模式配置截图。"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="canonical" href="https://zhangyuliang1994.github.io/zh-cn/blog/codex-google-search-console-mcp/"><link rel="sitemap" href="/sitemap-index.xml"><meta name="generator" content="Astro v5.16.6"><link rel="alternate" hreflang="en" href="https://zhangyuliang1994.github.io/en/blog/codex-google-search-console-mcp/"><link rel="alternate" hreflang="zh-CN" href="https://zhangyuliang1994.github.io/zh-cn/blog/codex-google-search-console-mcp/"><link rel="alternate" hreflang="x-default" href="https://zhangyuliang1994.github.io/en/blog/codex-google-search-console-mcp/"><!-- RSS feed auto-discovery --><link rel="alternate" type="application/rss+xml" title="Google Search Console MCP 能查什么？两个接口，八种用法 - xiaofeng.show - RSS" href="/zh-cn/rss.xml"><!-- icon --><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" href="/favicon.png"><link rel="shortcut icon" href="/favicon.ico"><link rel="icon" sizes="192x192" href="/android-icon.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="color-scheme" content="light dark"><script>
+      (() => {
+        const saved = localStorage.getItem("theme");
+        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const isDark = saved === "dark" || (!saved && prefersDark);
+        if (isDark) {
+          document.documentElement.dataset.theme = "dark";
+          document.documentElement.classList.add("dark");
+        } else {
+          document.documentElement.dataset.theme = "light";
+          document.documentElement.classList.remove("dark");
+        }
+      })();
+    </script><!-- OGP --><meta property="og:type" content="website"><meta property="og:title" content="Google Search Console MCP 能查什么？两个接口，八种用法 - xiaofeng.show"><meta property="og:site_name" content="xiaofeng.show"><meta property="og:description" content="我把 Google Search Console 接到了 Codex，查了下它开放的全部接口。从列出站点和权限，到查页面、关键词、品牌词和 AI 搜索点击，文中有可直接用的提问示例、参数表和个人模式配置截图。"><meta property="og:image" content="https://zhangyuliang1994.github.io/ogp.png"><meta property="og:url" content="https://zhangyuliang1994.github.io/zh-cn/blog/codex-google-search-console-mcp/"><meta property="og:locale" content="zh_CN"><meta name="twitter:card" content="summary"><meta name="twitter:site" content="@zhangyuliang1994"><!-- External Resource --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" fetchpriority="high" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=LXGW+WenKai:wght@400;700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=LXGW+WenKai:wght@400;700&display=swap" media="print" onload="this.media='all'"><link rel="preload" as="style" fetchpriority="high" href="https://fonts.googleapis.com/icon?family=Material+Icons+Sharp&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons+Sharp&display=swap" media="print" onload="this.media='all'"><link rel="preload" as="style" fetchpriority="high" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;800&display=swap">
+    <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;800&display=swap">
+    <style>body{ font-family: "Noto Sans SC", sans-serif; }</style><link rel="stylesheet" href="/_astro/_id_.BV3uC09c.css">
+<style>.twikoo-wrap{margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--border, var(--color-border))}.twikoo-title{font-size:1.15rem;font-weight:700;margin-bottom:1rem;color:var(--text-primary)}.twikoo-title:before{content:"";display:inline-block;width:.5em;height:.5em;margin-right:.5em;background:var(--accent);transform:rotate(45deg);vertical-align:middle}.twikoo-wrap .twikoo{color:var(--text-primary)}.twikoo-wrap .el-button--primary{background-color:var(--accent)!important;border-color:var(--accent)!important}.twikoo-wrap .tk-comments a,.twikoo-wrap .tk-action-link,.twikoo-wrap .tk-admin-config svg,.twikoo-wrap .tk-comments-title svg{color:var(--accent)}.twikoo-wrap .el-textarea__inner,.twikoo-wrap .el-input__inner{background:var(--bg-surface, transparent);color:var(--text-primary);border-color:var(--border)}.twikoo-wrap .el-textarea__inner:focus,.twikoo-wrap .el-input__inner:focus{border-color:var(--accent)}.twikoo-wrap .tk-meta-input .el-input-group__prepend{background:var(--bg-muted, transparent);color:var(--text-secondary);border-color:var(--border)}.twikoo-wrap .tk-time,.twikoo-wrap .tk-comments-count{color:var(--text-muted)}.twikoo-wrap .tk-row-actions-start .tk-submit-action-icon:not(.OwO),.twikoo-wrap .tk-row-actions-start input[type=file]{display:none!important}
+</style></head> <body> <header class="site-header" data-astro-cid-3ef6ksr2> <div class="header-inner" data-astro-cid-3ef6ksr2> <!-- Brand --> <a class="brand" href="/zh-cn/" aria-label="xiaofeng.show" data-astro-cid-3ef6ksr2> <span class="brand-seal" aria-hidden="true" data-astro-cid-3ef6ksr2>晓风</span> <span class="brand-name" data-astro-cid-3ef6ksr2>xiaofeng.show</span> </a> <!-- Desktop Navigation --> <nav class="desktop-nav" aria-label="Primary navigation" data-astro-cid-3ef6ksr2> <a href="/zh-cn/blog/" class="active" aria-current="page" data-astro-cid-3ef6ksr2> 博客 </a><a href="/zh-cn/books/" data-astro-cid-3ef6ksr2> 读书 </a><a href="/zh-cn/projects/" data-astro-cid-3ef6ksr2> 项目 </a><a href="/zh-cn/categories/" data-astro-cid-3ef6ksr2> 分类 </a><a href="/zh-cn/friends/" data-astro-cid-3ef6ksr2> 友链 </a><a href="/zh-cn/guestbook/" data-astro-cid-3ef6ksr2> 留言板 </a><a href="/zh-cn/about/" data-astro-cid-3ef6ksr2> 关于 </a> </nav> <!-- Header Tools: Language Switcher Capsule & Theme Toggle --> <div class="header-tools" data-astro-cid-3ef6ksr2> <a href="/en/blog/codex-google-search-console-mcp/" class="lang-pill" title="Switch to English" aria-label="Switch to English" data-astro-cid-3ef6ksr2> <span class="active" data-astro-cid-3ef6ksr2>中</span> <span class="sep" data-astro-cid-3ef6ksr2>/</span> <span data-astro-cid-3ef6ksr2>EN</span> </a> <button class="theme-toggle" type="button" aria-label="切换颜色主题" title="切换颜色主题" data-theme-toggle data-astro-cid-x3pjskd3> <span class="material-icons-sharp theme-light" aria-hidden="true" data-astro-cid-x3pjskd3>light_mode</span> <span class="material-icons-sharp theme-dark" aria-hidden="true" data-astro-cid-x3pjskd3>dark_mode</span> </button> <script>
+  document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const root = document.documentElement;
+      const current = root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      const next = current === "dark" ? "light" : "dark";
+      root.dataset.theme = next;
+      if (next === "dark") {
+        root.classList.add("dark");
+      } else {
+        root.classList.remove("dark");
+      }
+      localStorage.setItem("theme", next);
+    });
+  });
+</script>  <!-- Mobile menu trigger --> <details class="mobile-menu" data-astro-cid-3ef6ksr2> <summary aria-label="打开导航" data-astro-cid-3ef6ksr2> <span class="material-icons-sharp" aria-hidden="true" data-astro-cid-3ef6ksr2>menu</span> </summary> <div class="mobile-panel" data-astro-cid-3ef6ksr2> <nav aria-label="Mobile navigation" data-astro-cid-3ef6ksr2> <a href="/zh-cn/blog/" class="active" aria-current="page" data-astro-cid-3ef6ksr2> 博客 </a><a href="/zh-cn/books/" data-astro-cid-3ef6ksr2> 读书 </a><a href="/zh-cn/projects/" data-astro-cid-3ef6ksr2> 项目 </a><a href="/zh-cn/categories/" data-astro-cid-3ef6ksr2> 分类 </a><a href="/zh-cn/friends/" data-astro-cid-3ef6ksr2> 友链 </a><a href="/zh-cn/guestbook/" data-astro-cid-3ef6ksr2> 留言板 </a><a href="/zh-cn/about/" data-astro-cid-3ef6ksr2> 关于 </a> </nav> <div class="mobile-tools" data-astro-cid-3ef6ksr2> <a href="/en/blog/codex-google-search-console-mcp/" class="lang-pill mobile-lang-pill" title="Switch to English" data-astro-cid-3ef6ksr2> <span class="active" data-astro-cid-3ef6ksr2>中</span> <span class="sep" data-astro-cid-3ef6ksr2>/</span> <span data-astro-cid-3ef6ksr2>EN</span> </a> </div> </div> </details> </div> </div> </header>  <main class="l-main l-content-article">  <div class="mx-auto max-w-[1120px] py-4 sm:py-6"> <div class="grid grid-cols-1 gap-12 xl:grid-cols-[minmax(0,740px)_250px]"> <!-- Left main reading column (740px golden reading width) --> <main class="min-w-0"> <!-- 1. Top Meta Row --> <div class="mb-3.5 flex flex-wrap items-center gap-2.5 font-mono-tabular text-[13.5px] text-[var(--text-muted)]"> <a href="/zh-cn/blog/" class="inline-flex items-center gap-1 text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors"> <span>←</span> <span>返回博客</span> </a> <span class="text-[var(--border-strong)]">/</span> <time datetime="2026-12-24T00:00:00.000Z" class="flex items-center gap-1.5"> <span>2026年12月24日 · 丙午年冬</span> </time>  <span class="text-[var(--border-strong)]">·</span> <a href="/zh-cn/categories/技术分享/" class="text-[var(--accent)] hover:underline">
+#技术分享 </a>   <span class="text-[var(--border-strong)]">·</span> <span>约 35 分钟阅读</span>  </div> <!-- 2. H1 Title --> <h1 class="mb-6 text-[27px] sm:text-[34px] font-bold leading-[1.38] text-[var(--text-primary)] font-title tracking-wide"> Google Search Console MCP 能查什么？两个接口，八种用法 </h1> <!-- 3. Abstract Callout Box --> <blockquote class="mb-8 rounded-r-md border-l-[3px] border-[var(--accent)] bg-[var(--bg-muted)] px-5 py-4 text-[15.5px] leading-[1.78] text-[var(--text-secondary)] shadow-sm"> 我把 Google Search Console 接到了 Codex，查了下它开放的全部接口。从列出站点和权限，到查页面、关键词、品牌词和 AI 搜索点击，文中有可直接用的提问示例、参数表和个人模式配置截图。 </blockquote> <!-- Mobile Collapsible Table of Contents (< 1280px) --> <details class="xl:hidden mb-8 rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] p-3.5 text-sm"> <summary class="cursor-pointer font-medium text-[var(--text-primary)] flex items-center justify-between list-none"> <span class="flex items-center gap-2"> <span class="material-icons-sharp text-[1.1em] text-[var(--accent)]">toc</span> <span>文章目录</span> </span> <span class="text-xs text-[var(--text-muted)] font-mono-tabular">(18)</span> </summary> <ul class="mt-3 space-y-2 border-t border-[var(--border)] pt-3 text-[14px] text-[var(--text-secondary)]"> <li class> <a href="#sites_list-能看到哪些网站" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> sites_list 能看到哪些网站？ </a> </li><li class> <a href="#query-怎么把页面和关键词对上" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> query 怎么把页面和关键词对上？ </a> </li><li class> <a href="#我会拿它查的八个问题" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> 我会拿它查的八个问题 </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#1-最近的增长来自网页图片还是-discover" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> 1. 最近的增长来自网页、图片，还是 Discover？ </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#2-哪些页面展示多点的人却很少" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> 2. 哪些页面展示多，点的人却很少？ </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#3-同一篇文章在不同国家的表现差多少" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> 3. 同一篇文章，在不同国家的表现差多少？ </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#4-新增点击里有多少来自品牌词" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> 4. 新增点击里，有多少来自品牌词？ </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#5-哪些页面以富媒体搜索结果等样式出现" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> 5. 哪些页面以富媒体搜索结果等样式出现？ </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#6-今天的点击少了是从几点开始的" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> 6. 今天的点击少了，是从几点开始的？ </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#7-流量下降具体掉在哪个页面哪个词" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> 7. 流量下降，具体掉在哪个页面、哪个词？ </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#8-ai-overviews-和-ai-mode-带来了多少点击" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> 8. AI Overviews 和 AI Mode 带来了多少点击？ </a> </li><li class> <a href="#query-的-12-个参数怎么填" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> query 的 12 个参数怎么填？ </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#7-种报告和-8-个分组维度" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> 7 种报告和 8 个分组维度 </a> </li><li class> <a href="#在-codex-里配置-gsc-mcp" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> 在 Codex 里配置 GSC MCP </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#1-用能看到网站的账号创建客户端" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> 1. 用能看到网站的账号创建客户端 </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#2-在新项目里启用-api" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> 2. 在新项目里启用 API </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#3-给-codex-配上只读权限" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> 3. 给 Codex 配上只读权限 </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#我遇到的-403-和-7-天授权限制" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> 我遇到的 403 和 7 天授权限制 </a> </li> </ul> </details> <!-- 4. 16:9 Cover Image --> <figure class="my-8 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg-muted)]"> <img src="/_astro/cover.Ca2LTgY4_13Jk8m.webp" alt="Google Search Console MCP 能查什么？两个接口，八种用法" loading="eager" fetchpriority="high" decoding="async" width="1200" height="675" class="aspect-[16/9] w-full object-cover"> </figure> <!-- 5. MDX Article Body --> <article class="prose-custom max-w-none text-[var(--text-primary)]">  <p>看到 <a href="https://x.com/fabienr34/status/2135464623382184244">Fabien SEO 在 X 上的这条帖子</a>，我把 Google Search Console（GSC）接到了 Codex。原帖提到连 AI Overviews 和 AI Mode 的点击都能查。我还想知道，平时在 GSC 里做的那些事，有多少可以直接交给 Codex？</p>
+<p>2026 年 12 月 24 日，我向 <code>https://searchconsole.googleapis.com/mcp</code> 发了一次 <code>tools/list</code> 请求。Google 的服务端一共返回了<strong>两个只读接口</strong>。</p>
+<div class="text-left [&#38;_table]:!table [&#38;_td]:!min-w-0 [&#38;_th]:!min-w-0 [&#38;_td]:[overflow-wrap:anywhere] max-sm:[&#38;_table]:!text-sm max-sm:[&#38;_td]:!px-1.5 max-sm:[&#38;_th]:!px-1.5">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>接口</th><th>能拿到什么</th></tr></thead><tbody><tr><td><code>sites_list</code></td><td>当前账号能看到哪些站点、每个站点的标识和权限</td></tr><tr><td><code>query</code></td><td>指定资源在一段时间内的点击、展示、点击率和平均排名，具体指标取决于报告</td></tr></tbody></table></div>
+<p>比如，「这个页面最近有哪些词带来点击」可以查。「这个页面收录了吗」得用网址检查。即使一个页面查不到点击，也不能据此判断它没被收录。<a href="https://developers.google.com/webmaster-tools/v1/api_reference_index">Search Console API</a> 还有网址检查、站点地图管理、添加和删除资源等功能，这次的 MCP 列表里都没有。</p>
+<p>下面先说两个接口怎么用，再拿八个具体问题试试。还没接好的话，可以直接跳到<a href="#%E5%9C%A8-codex-%E9%87%8C%E9%85%8D%E7%BD%AE-gsc-mcp">文末的 Codex 配置和授权截图</a>。</p>
+<details class="rounded-lg border border-[var(--border)] p-4"><summary class="cursor-pointer font-semibold">怎么确认 Google 现在开放了哪些接口？</summary><p>我用下面这条命令向服务端请求工具列表，最后用 <code>jq</code> 只保留工具名和只读标记。这一步不需要传自己的密钥，要查站点数据才需要授权。</p><div class="text-left [--bg-muted:#24292e] max-sm:[&#38;_pre_code]:!whitespace-pre-wrap max-sm:[&#38;_pre_code]:![overflow-wrap:anywhere]"><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">curl</span><span style="color:#79B8FF"> -fsS</span><span style="color:#9ECBFF"> https://searchconsole.googleapis.com/mcp</span><span style="color:#79B8FF"> \</span></span>
+<span class="line"><span style="color:#79B8FF">  -H</span><span style="color:#9ECBFF"> &#39;Content-Type: application/json&#39;</span><span style="color:#79B8FF"> \</span></span>
+<span class="line"><span style="color:#79B8FF">  -H</span><span style="color:#9ECBFF"> &#39;Accept: application/json, text/event-stream&#39;</span><span style="color:#79B8FF"> \</span></span>
+<span class="line"><span style="color:#79B8FF">  -d</span><span style="color:#9ECBFF"> &#39;{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;tools/list&quot;,&quot;params&quot;:{}}&#39;</span><span style="color:#F97583"> |</span></span>
+<span class="line"><span style="color:#B392F0">  jq</span><span style="color:#79B8FF"> -r</span><span style="color:#9ECBFF"> &#39;.result.tools[] | [.name, .annotations.readOnlyHint] | @tsv&#39;</span></span></code></pre></div><p>我拿到的是 <code>query true</code> 和 <code>sites_list true</code>。想核对参数，把最后一行换成 <code>jq &#39;.result.tools[] | {name, inputSchema, outputSchema}&#39;</code>。这里的 <code>tools/list</code> 是 MCP 用来列出工具的协议方法，不算一个 GSC 接口。</p></details>
+<h2 id="sites_list-能看到哪些网站">sites_list 能看到哪些网站？</h2>
+<p>我一般先让 Codex 列一遍站点。尤其是一个域名在 GSC 里加过好几次的时候，直接说域名很容易查错。</p>
+<blockquote>
+<p>调用 gsc 的 sites_list，把资源地址和我的权限列成表格。同一域名下的域名资源、网址前缀资源分开列，保留 siteUrl 原值。</p>
+</blockquote>
+<p>这个接口不用传参数。本文的 JSON 都是 MCP 调用工具时传给 <code>tools/call</code> 的 <code>params</code>，在 Codex 里直接用上面的中文提问就行。</p>
+<div class="text-left [--bg-muted:#24292e] max-sm:[&#38;_pre_code]:!whitespace-pre-wrap max-sm:[&#38;_pre_code]:![overflow-wrap:anywhere]"><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{</span><span style="color:#79B8FF">&quot;name&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;sites_list&quot;</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">&quot;arguments&quot;</span><span style="color:#E1E4E8">: {}}</span></span></code></pre></div>
+<p>返回的 <code>siteEntry</code> 数组里，主要看这几个字段。</p>
+<ul>
+<li><strong><code>siteUrl</code></strong> 是下一步要传的资源标识。<code>sc-domain:example.com</code> 覆盖整个域名，<code>https://www.example.com/</code> 只覆盖这个网址前缀。两份数据有重叠，别相加。</li>
+<li><strong><code>permissionLevel</code></strong> 是账号在这个资源上的权限。<code>SITE_OWNER</code>、<code>SITE_FULL_USER</code>、<code>SITE_RESTRICTED_USER</code> 分别代表所有者、完整权限用户和受限用户。<code>SITE_UNVERIFIED_USER</code> 没有数据访问权限。</li>
+<li><strong><code>platformProperty</code></strong> 出现在 <code>sc-creator-profile:</code> 开头的<a href="https://developers.google.com/webmaster-tools/v1/sites/list">平台资源</a>上，里面有平台名 <code>platform</code>，有时还有账号标识 <code>handle</code>。</li>
+</ul>
+<h2 id="query-怎么把页面和关键词对上">query 怎么把页面和关键词对上？</h2>
+<p>从 GSC 导出来的表，页面在一张，关键词在另一张。把两张表都按点击量排个序，第一行的词和第一行的网址也未必有关系。</p>
+<p>拿一个具体问题来说，<strong>过去 28 天，哪些词给这篇文章带来了点击？</strong> 我会把页面写进筛选条件，把搜索词放在分组里。这样返回的每一行都是这个页面对应的一个词。</p>
+<blockquote>
+<p>用 gsc 的 query 查 sc-domain:example.com，时间从 2026-11-25 到 2026-12-22。只看 <code>https://example.com/guide/</code> 这个页面的网页搜索，按搜索词分组，列出点击最多的 20 个词。</p>
+</blockquote>
+<div class="text-left [--bg-muted:#24292e] max-sm:[&#38;_pre_code]:!whitespace-pre-wrap max-sm:[&#38;_pre_code]:![overflow-wrap:anywhere]"><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  &quot;name&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;query&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  &quot;arguments&quot;</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">    &quot;siteUrl&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;sc-domain:example.com&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    &quot;startDate&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;2026-11-25&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    &quot;endDate&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;2026-12-22&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    &quot;type&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;WEB&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    &quot;scope&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;OVERALL&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    &quot;dataState&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;FINAL&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    &quot;dimensions&quot;</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">&quot;QUERY&quot;</span><span style="color:#E1E4E8">],</span></span>
+<span class="line"><span style="color:#79B8FF">    &quot;dimensionFilterGroups&quot;</span><span style="color:#E1E4E8">: [{</span></span>
+<span class="line"><span style="color:#79B8FF">      &quot;groupType&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;AND&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      &quot;filters&quot;</span><span style="color:#E1E4E8">: [{</span></span>
+<span class="line"><span style="color:#79B8FF">        &quot;dimension&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;PAGE&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">        &quot;operator&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;EQUALS&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">        &quot;expression&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;https://example.com/guide/&quot;</span></span>
+<span class="line"><span style="color:#E1E4E8">      }]</span></span>
+<span class="line"><span style="color:#E1E4E8">    }],</span></span>
+<span class="line"><span style="color:#79B8FF">    &quot;aggregationType&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;AUTO&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    &quot;rowLimit&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">20</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    &quot;startRow&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">0</span></span>
+<span class="line"><span style="color:#E1E4E8">  }</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre></div>
+<p>如果想反过来查「这个词把人带到了哪几个页面」，就用 <code>QUERY</code> 筛选那个词，按 <code>PAGE</code> 分组。想一次拿到每个页面和搜索词的对应关系，也可以把 <code>dimensions</code> 设成 <code>[&quot;PAGE&quot;, &quot;QUERY&quot;]</code>，去掉固定页面的筛选条件。</p>
+<p>返回的 <code>rows</code> 里，<code>keys</code> 按分组顺序排列。上面的例子中，<code>keys[0]</code> 是搜索词。换成页面和词两列，<code>keys[0]</code> 就是网址，<code>keys[1]</code> 才是词。其余几列是点击 <code>clicks</code>、展示 <code>impressions</code>、点击率 <code>ctr</code> 和平均排名 <code>position</code>。<code>ctr</code> 返回的是小数，比如 <code>0.047</code> 显示成 4.7%。</p>
+<h2 id="我会拿它查的八个问题">我会拿它查的八个问题</h2>
+<p>下面用 <code>sc-domain:example.com</code> 代替真实站点。第一次提问时把它换成 <code>sites_list</code> 返回的原值，后面在同一个会话里接着问就行。</p>
+<h3 id="1-最近的增长来自网页图片还是-discover">1. 最近的增长来自网页、图片，还是 Discover？</h3>
+<blockquote>
+<p>用 gsc 查 sc-domain:example.com。先按天找出网页搜索最近一个数据完整的日期。以这一天为截止日，对比最近两个连续的 28 天。分别查 WEB、IMAGE、VIDEO、DISCOVER 的点击和展示，列出每种来源两期的数字和差值。没有返回数据的单独标明。</p>
+</blockquote>
+<p>有时我只想知道某天的数据对不对，就先跟后台对一天。这次拿自己的站试，12 月 22 日的网页搜索是 40 次点击、5,357 次展示。查整段时间的总数时，去掉 <code>dimensions</code>，不用把明细一行行加起来。</p>
+<h3 id="2-哪些页面展示多点的人却很少">2. 哪些页面展示多，点的人却很少？</h3>
+<blockquote>
+<p>看这个站最近 28 个完整日的网页搜索。按页面取数据，必要时翻页。拿到结果后，筛出展示至少 1,000 次、平均排名在第 4 到 15 名的页面。按展示从多到少取前 10 个，列出点击率，再分别查每页展示最多的 5 个词。</p>
+</blockquote>
+<p>这里有个容易忽略的地方。<code>rowLimit: 10</code> 通常拿到的是<strong>点击最多</strong>的十行。要找高展示、低点击的页面，先取十行再排序，恰好可能把最想看的页面漏掉了。展示量和排名这些数字也得拿到结果以后再筛。</p>
+<h3 id="3-同一篇文章在不同国家的表现差多少">3. 同一篇文章，在不同国家的表现差多少？</h3>
+<blockquote>
+<p>只看 <code>https://example.com/guide/</code> 最近 28 个完整日的网页搜索。筛选美国、加拿大和英国，按国家和设备分组，把每个市场的点击、展示、点击率和平均排名排在一起。</p>
+</blockquote>
+<p>这里用 <code>PAGE</code> 固定网址，<code>COUNTRY</code> 的多值筛选填 <code>USA</code>、<code>CAN</code>、<code>GBR</code>，再按 <code>COUNTRY</code> 和 <code>DEVICE</code> 分组。换成自己做的市场就能复用。</p>
+<h3 id="4-新增点击里有多少来自品牌词">4. 新增点击里，有多少来自品牌词？</h3>
+<blockquote>
+<p>对比最近两个完整的 28 天，按 BRANDED_CLASSIFICATION 分组，分别列出品牌词和非品牌词的点击、展示以及变化量。先确认这个资源有没有品牌分类数据。</p>
+</blockquote>
+<p>Google 只给搜索量和展示量足够的顶层资源提供这项分类。按品牌分类分组或筛选时，同一次请求不能再加搜索词筛选。如果改用品牌名正则自己算一遍，记得标明是自己的匹配规则。</p>
+<h3 id="5-哪些页面以富媒体搜索结果等样式出现">5. 哪些页面以富媒体搜索结果等样式出现？</h3>
+<blockquote>
+<p>先只按 SEARCH_APPEARANCE 分组，看看这个站最近 28 个完整日出现过哪些搜索结果样式。再用每个实际返回的样式做筛选，分别按 PAGE 查出点击最多的 5 个页面。</p>
+</blockquote>
+<p><a href="https://developers.google.com/webmaster-tools/v1/how-tos/all-your-data">Google 建议分两次查</a>。第一次单独查展示样式，第二次才按页面分组。这样也不用猜自己的网站有没有某种富媒体搜索结果。</p>
+<h3 id="6-今天的点击少了是从几点开始的">6. 今天的点击少了，是从几点开始的？</h3>
+<blockquote>
+<p>用 HOUR 和 HOURLY_ALL 查最近 48 小时的网页搜索。标出 firstIncompleteHour 和之后仍在更新的时段。把今天已经完整的小时和昨天相同时段对比，图上标清时区。</p>
+</blockquote>
+<p><a href="https://developers.google.com/search/blog/2025/04/san-hourly-data">小时数据最多能回看最近 10 天</a>。时间按美国太平洋时间算。今天只统计到上午 10 点，就别跟昨天一整天比。</p>
+<h3 id="7-流量下降具体掉在哪个页面哪个词">7. 流量下降，具体掉在哪个页面、哪个词？</h3>
+<blockquote>
+<p>对比最近两个完整的 28 天。按设备查点击变化，找出下降最多的设备。筛选这个设备类型，按减少的点击次数给页面排序。逐个筛选页面查搜索词，再看同一个词在其他设备上的表现。缺失的行标成「未返回」。</p>
+</blockquote>
+<p>我这次查的是一个游戏攻略站，挑了其中一个页面的一个词。前一期是 10 月 28 日到 11 月 24 日，后一期是 11 月 25 日到 12 月 22 日。</p>
+<div class="text-left [&#38;_table]:!table [&#38;_td]:!min-w-0 [&#38;_th]:!min-w-0 [&#38;_td]:[overflow-wrap:anywhere] max-sm:[&#38;_table]:!text-sm max-sm:[&#38;_td]:!px-1.5 max-sm:[&#38;_th]:!px-1.5">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>手机端</th><th style="text-align:right">前 28 天</th><th style="text-align:right">后 28 天</th></tr></thead><tbody><tr><td>点击</td><td style="text-align:right">11</td><td style="text-align:right">5</td></tr><tr><td>展示</td><td style="text-align:right">234</td><td style="text-align:right">271</td></tr><tr><td>点击率</td><td style="text-align:right">4.70%</td><td style="text-align:right">1.85%</td></tr><tr><td>平均排名</td><td style="text-align:right">7.95</td><td style="text-align:right">8.05</td></tr></tbody></table></div>
+<p>搜这个词，前后都排在第 8 名左右，展示还多了 37 次。再看桌面端，两期都是 10 次点击。只看平均排名解释不了手机端少掉的这 6 次点击。我会先在手机上看看这个词的搜索结果，再决定要不要动标题。</p>
+<h3 id="8-ai-overviews-和-ai-mode-带来了多少点击">8. AI Overviews 和 AI Mode 带来了多少点击？</h3>
+<blockquote>
+<p>用 WEB 查 2026 年 11 月 25 日到 12 月 22 日所有设备的完整数据。保持其他条件相同，分别用 OVERALL 和 GENERATIVE_AI 两个 scope 查全站点击，算出生成式 AI 点击占比。再按 PAGE 列出 AI 点击最多的 10 个页面。</p>
+</blockquote>
+<p>这个站当期网页搜索一共 1,203 次点击，<strong>其中 271 次来自 Google 搜索里的生成式 AI 功能，占 22.5%</strong>。271 已经算在 1,203 里面了。</p>
+<p><a href="https://support.google.com/webmasters/answer/16984139">这份报告</a>能按页面、日期、国家和设备查看 AI Overviews 和 AI Mode 的合计表现，拿不到具体搜索词，也没有平均排名。所以前面那个词少掉的 6 次点击，光靠这两份数据，还没法判断跟 AI 摘要有没有关系。</p>
+<h2 id="query-的-12-个参数怎么填">query 的 12 个参数怎么填？</h2>
+<p>查数据时先填好站点、开始日期和结束日期，其他参数按需添加。下表来自 <code>tools/list</code> 返回的工具定义。查<a href="https://developers.google.com/webmaster-tools/v1/searchanalytics/query">Google 的 REST 文档</a>时会看到 <code>generativeAi</code> 这样的拼法，传给 MCP 时用 <code>GENERATIVE_AI</code>。</p>
+<div class="text-left [&#38;_table]:!table [&#38;_td]:!min-w-0 [&#38;_th]:!min-w-0 [&#38;_td]:[overflow-wrap:anywhere] max-sm:[&#38;_table]:!text-sm max-sm:[&#38;_td]:!px-1.5 max-sm:[&#38;_th]:!px-1.5">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>参数</th><th>用法</th></tr></thead><tbody><tr><td><code>siteUrl</code></td><td>照抄 <code>sites_list</code> 返回的资源标识</td></tr><tr><td><code>startDate</code></td><td>开始日期，按美国太平洋时间填写 <code>YYYY-MM-DD</code></td></tr><tr><td><code>endDate</code></td><td>结束日期，同样用太平洋时间。起止两天都算在内</td></tr><tr><td><code>type</code></td><td>选报告，默认 <code>WEB</code></td></tr><tr><td><code>searchType</code></td><td>旧字段，已弃用，直接填 <code>type</code></td></tr><tr><td><code>scope</code></td><td>默认 <code>OVERALL</code> 包含 AI，<code>GENERATIVE_AI</code> 只看生成式 AI</td></tr><tr><td><code>dimensions</code></td><td>按什么分组。省略时查汇总</td></tr><tr><td><code>dimensionFilterGroups</code></td><td>筛选要看的页面、词、市场等，可以按某个维度筛选但不按它分组</td></tr><tr><td><code>dataState</code></td><td><code>FINAL</code> 只取已定稿数据，<code>ALL</code> 包括仍在更新的部分，按小时用 <code>HOURLY_ALL</code></td></tr><tr><td><code>aggregationType</code></td><td>按资源或页面统计，通常保留 <code>AUTO</code></td></tr><tr><td><code>rowLimit</code></td><td>每次返回的行数，默认 1,000，范围 1 到 25,000</td></tr><tr><td><code>startRow</code></td><td>从第几行开始，第一行是 0。每次取 1,000 行，下一页从 1,000 开始</td></tr></tbody></table></div>
+<h3 id="7-种报告和-8-个分组维度">7 种报告和 8 个分组维度</h3>
+<ul>
+<li><strong><code>type</code></strong> 可以选网页 <code>WEB</code>、图片 <code>IMAGE</code>、视频 <code>VIDEO</code>、搜索里的新闻标签页 <code>NEWS</code>、Google 新闻网站和应用 <code>GOOGLE_NEWS</code>、推荐内容 <code>DISCOVER</code>，以及包含 Google Lens、圈选即搜等来源的 <code>WEB_MULTIMODAL</code>。</li>
+<li><strong><code>dimensions</code></strong> 可以选日期 <code>DATE</code>、小时 <code>HOUR</code>、页面 <code>PAGE</code>、搜索词 <code>QUERY</code>、国家或地区 <code>COUNTRY</code>、设备 <code>DEVICE</code>、搜索结果样式 <code>SEARCH_APPEARANCE</code>、品牌分类 <code>BRANDED_CLASSIFICATION</code>。</li>
+<li><strong><a href="https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms">生成式 AI 数据</a></strong> 从 2026 年 5 月 18 日起提供，仅支持 <code>WEB</code>、<code>WEB_MULTIMODAL</code> 和 <code>DISCOVER</code>。可用维度以<a href="https://support.google.com/webmasters/answer/16984139">搜索</a>和 <a href="https://support.google.com/webmasters/answer/16983858">Discover</a> 各自的报告为准。</li>
+</ul>
+<details class="rounded-lg border border-[var(--border)] p-4"><summary class="cursor-pointer font-semibold">筛选条件怎么组合？</summary><p><code>dimensionFilterGroups</code> 里的条件组要同时满足，组内 <code>groupType</code> 目前也只有 <code>AND</code>。可以按上述维度中的六个筛选，日期和小时通过时间范围控制。</p><ul>
+<li><code>filters</code> 中每项填 <code>dimension</code>、<code>operator</code> 和 <code>expression</code>。运算符有 <code>EQUALS</code>、<code>NOT_EQUALS</code>、<code>CONTAINS</code>、<code>NOT_CONTAINS</code>、<code>INCLUDING_REGEX</code> 和 <code>EXCLUDING_REGEX</code>。页面和搜索词做精确匹配时注意大小写。</li>
+<li>同一维度有多个备选值时，<code>filterLists</code> 只支持 <code>COUNTRY</code> 和 <code>DEVICE</code>。每项填 <code>dimension</code> 和 <code>expressions</code> 数组，最多 1,000 个值，命中一个就算。别在 <code>filters</code> 和 <code>filterLists</code> 里同时筛选同一个维度。</li>
+<li>品牌分类筛选只支持 <code>EQUALS</code>，取值是 <code>BRANDED</code> 或 <code>NON_BRANDED</code>。</li>
+</ul></details>
+<details class="rounded-lg border border-[var(--border)] p-4"><summary class="cursor-pointer font-semibold">为什么明细加起来和全站总数对不上？</summary><p>看返回的 <code>responseAggregationType</code>。<code>BY_PROPERTY</code> 按资源统计，<code>BY_PAGE</code> 按规范网址统计。按页面筛选或分组时用 <code>AUTO</code>，不能指定 <code>BY_PROPERTY</code>。<code>DISCOVER</code> 和 <code>GOOGLE_NEWS</code> 也不支持按资源聚合，而且不返回平均排名。</p><p><code>BY_NEWS_SHOWCASE_PANEL</code> 只用于 <code>DISCOVER</code> 或 <code>GOOGLE_NEWS</code>，要求筛选 <code>NEWS_SHOWCASE</code> 展示样式，不能再按页面分组、筛选页面或叠加其他样式。</p><p>另外，<a href="https://developers.google.com/webmaster-tools/v1/how-tos/all-your-data#data_limits">Google 会省略部分明细</a>。每个搜索类型每天最多能取到 5 万行，翻页也不保证拿到每个搜索词。查总数时单独发一次汇总请求。查近期数据时再看 <code>metadata</code> 里有没有 <code>firstIncompleteDate</code> 或 <code>firstIncompleteHour</code>，从那里开始的数据还会变化。</p></details>
+<h2 id="在-codex-里配置-gsc-mcp">在 Codex 里配置 GSC MCP</h2>
+<p>我用的是 macOS 上的 Codex CLI <code>0.172.0</code>。服务跑在 Google 那边，本机不用再装一个 MCP 服务。如果只有自己用，可以从 Google 的<a href="https://support.google.com/cloud/answer/15544987">个人模式</a>开始。只有创建应用的账号能授权，适合在自己电脑上查自己的站。</p>
+<h3 id="1-用能看到网站的账号创建客户端">1. 用能看到网站的账号创建客户端</h3>
+<p>先确认当前 Google 账号能在 <a href="https://search.google.com/search-console/">Search Console</a> 里看到要查的网站，再用同一个账号打开<a href="https://console.cloud.google.com/auth/overview/personal">个人模式初始配置</a>。如果浏览器里登了好几个账号，这一步尤其容易选错。</p>
+<p>我选了「创建新项目」，应用类型选「桌面应用」，名称填了 <code>Codex GSC MCP</code>，勾选「将此客户端用于 AI 赋能的智能体」。</p>
+<p><img src="/_astro/personal-mode.BvqU5Vba_1eQS4N.webp" alt="个人模式初始配置，创建新项目，选择桌面应用并勾选将此客户端用于 AI 赋能的智能体" loading="lazy" decoding="async" fetchpriority="auto" width="560" height="660"></p>
+<p>看完并同意页面上的用户数据政策后，点「继续」。<strong>先别关掉创建成功的弹窗，点「下载 JSON」。</strong> 关掉以后就看不到完整的客户端密钥了。</p>
+<h3 id="2-在新项目里启用-api">2. 在新项目里启用 API</h3>
+<p>打开 <a href="https://console.cloud.google.com/apis/library/searchconsole.googleapis.com">Google Search Console API</a>，看一眼顶部的项目名，切到刚才创建的项目，再点「启用」。</p>
+<p><img src="/_astro/search-console-api.tS-bu9zV_Z1vWghm.webp" alt="Google Search Console API 服务详情，服务名称为 searchconsole.googleapis.com，状态为已启用" loading="lazy" decoding="async" fetchpriority="auto" width="856" height="248"></p>
+<p>如果之前也建过测试项目，注意别看错了。老项目里显示「已启用」，新项目还得单独开一次。</p>
+<h3 id="3-给-codex-配上只读权限">3. 给 Codex 配上只读权限</h3>
+<p>只填地址去登录，我这里报了 <code>Dynamic client registration not supported</code>。<a href="https://docs.cloud.google.com/mcp/authenticate-mcp">Google 的远程 MCP 不支持动态注册客户端</a>，所以要用到第一步下载的 JSON。</p>
+<p>打开自己电脑上的 <code>~/.codex/config.toml</code>，加上下面这段。如果已经有 <code>[mcp_servers.gsc]</code>，就修改原来的配置，别重复添加。</p>
+<div class="text-left [--bg-muted:#24292e] max-sm:[&#38;_pre_code]:!whitespace-pre-wrap max-sm:[&#38;_pre_code]:![overflow-wrap:anywhere]"><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="toml"><code><span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">mcp_servers</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">gsc</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">url = </span><span style="color:#9ECBFF">&quot;https://searchconsole.googleapis.com/mcp&quot;</span></span>
+<span class="line"><span style="color:#E1E4E8">scopes = [</span><span style="color:#9ECBFF">&quot;https://www.googleapis.com/auth/webmasters.readonly&quot;</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">enabled_tools = [</span><span style="color:#9ECBFF">&quot;sites_list&quot;</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">&quot;query&quot;</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">mcp_servers</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">gsc</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">oauth</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">client_id = </span><span style="color:#9ECBFF">&quot;YOUR_CLIENT_ID&quot;</span></span>
+<span class="line"><span style="color:#E1E4E8">client_secret = </span><span style="color:#9ECBFF">&quot;YOUR_CLIENT_SECRET&quot;</span></span>
+<span class="line"><span style="color:#E1E4E8">callback_url = </span><span style="color:#9ECBFF">&quot;http://127.0.0.1/&quot;</span></span></code></pre></div>
+<p>两个占位符分别换成 JSON 里 <code>installed.client_id</code> 和 <code>installed.client_secret</code> 的完整值。注意<a href="https://developers.google.com/webmaster-tools/v1/how-tos/authorizing">只读权限地址</a>里的 <code>www.</code> 别漏掉。密钥会明文保存在<a href="https://learn.chatgpt.com/docs/config-file/config-reference">这份配置</a>里，配置文件和 JSON 都留在本机，别传到 Git 仓库。</p>
+<p>在终端执行一次登录命令。</p>
+<div class="[--bg-muted:#24292e]"><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">codex</span><span style="color:#9ECBFF"> mcp</span><span style="color:#9ECBFF"> login</span><span style="color:#9ECBFF"> gsc</span></span></code></pre></div>
+<p>浏览器打开后，选创建个人模式应用的账号，核对是查看 Search Console 数据的权限，再授权。新开一个 Codex 会话，让它调用 <code>sites_list</code>。看到自己的站点后，再用 <code>query</code> 查一天的数据，就能确认两个接口都通了。</p>
+<h3 id="我遇到的-403-和-7-天授权限制">我遇到的 403 和 7 天授权限制</h3>
+<p>我一开始建的是「外部」应用，发布状态是「测试」。第一次登录就报 <code>403: access_denied</code>。开发者是我，测试的人也是我，还得去 <strong>Google Auth Platform → 目标对象 → 测试用户</strong>，把自己的邮箱加进去。</p>
+<p>加完能查了，但<a href="https://support.google.com/cloud/answer/15549945">测试用户的授权和刷新令牌 7 天后都会过期</a>。只读 GSC 数据也在这个限制里。我想点「发布应用」，按钮又是灰的，提示还缺首页和隐私权政策网址。</p>
+<p><img src="/_astro/publish-disabled.DV0ilV01_Z2uic97.webp" alt="Google Cloud 的发布应用按钮呈灰色，提示需要应用名称、支持邮箱、首页和隐私权政策网址" loading="lazy" decoding="async" fetchpriority="auto" width="404" height="262"></p>
+<p>后来我就用了上面的个人模式。已有的外部应用不能直接转成个人模式，所以我新建了项目，换掉配置里的客户端 ID 和密钥，重新跑了一次 <code>codex mcp login gsc</code>。原来的项目没动。</p>
+<p>个人模式不用发布应用，也没有测试用户每 7 天重新授权的限制。换了客户端或手动撤销了权限，还是需要重新登录。</p>  </article> <!-- Tags List --> <div class="mt-10 pt-6 border-t border-[var(--border)] flex flex-wrap items-center gap-2 font-mono-tabular text-xs"> <span class="text-[var(--text-muted)]">标签：</span> <a href="/zh-cn/tags/Google Search Console/" class="rounded bg-[var(--bg-muted)] px-2.5 py-1 text-[var(--text-secondary)] hover:bg-[var(--accent-subtle)] hover:text-[var(--accent)] transition-colors">
+#Google Search Console </a><a href="/zh-cn/tags/Codex/" class="rounded bg-[var(--bg-muted)] px-2.5 py-1 text-[var(--text-secondary)] hover:bg-[var(--accent-subtle)] hover:text-[var(--accent)] transition-colors">
+#Codex </a><a href="/zh-cn/tags/MCP/" class="rounded bg-[var(--bg-muted)] px-2.5 py-1 text-[var(--text-secondary)] hover:bg-[var(--accent-subtle)] hover:text-[var(--accent)] transition-colors">
+#MCP </a><a href="/zh-cn/tags/SEO/" class="rounded bg-[var(--bg-muted)] px-2.5 py-1 text-[var(--text-secondary)] hover:bg-[var(--accent-subtle)] hover:text-[var(--accent)] transition-colors">
+#SEO </a><a href="/zh-cn/tags/OAuth/" class="rounded bg-[var(--bg-muted)] px-2.5 py-1 text-[var(--text-secondary)] hover:bg-[var(--accent-subtle)] hover:text-[var(--accent)] transition-colors">
+#OAuth </a> </div> <section class="twikoo-wrap" aria-label="评论"> <h2 class="twikoo-title">评论</h2> <div id="tcomment" data-lang="zh-CN"></div> </section> <script src="https://cdn.jsdelivr.net/npm/twikoo@1.6.44/dist/twikoo.min.js" defer></script> <script>
+  window.addEventListener("load", function () {
+    var el = document.getElementById("tcomment");
+    if (!el || !window.twikoo) return;
+    twikoo.init({ envId: "https://twikoo.frency.me", el: "#tcomment", path: location.pathname, lang: el.dataset.lang });
+  });
+</script>  <!-- Author Signature Card --> <div class="mt-12 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg-surface)] p-6 shadow-sm"> <div class="flex items-center gap-4"> <img src="/_astro/about-avatar.D6bA7Hec_1aFH8m.webp" alt="Frency" loading="lazy" decoding="async" fetchpriority="auto" width="56" height="56" class="h-14 w-14 rounded-full border border-[var(--border)] object-cover flex-shrink-0"> <div class="flex-1 min-w-0"> <div class="flex items-center gap-2"> <h3 class="text-base font-bold text-[var(--text-primary)]">Frency</h3> <span class="seal-stamp text-[11px]">晓风</span> <span class="text-xs font-mono-tabular text-[var(--text-muted)]">· @zhangyuliang1994</span> </div> <p class="mt-1 text-sm text-[var(--text-secondary)] line-clamp-2"> 后端工程师，独立开发者。在这里记录技术探索、出海心得与生活切片。 </p> </div> </div> <div class="mt-4 pt-3 border-t border-[var(--border)] flex items-center justify-between text-xs font-mono-tabular text-[var(--text-muted)]"> <div class="flex items-center gap-3"> <a href="/zh-cn/rss.xml" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent)] transition-colors">RSS</a> <span>·</span> <a href="https://github.com/zhangyuliang1994" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent)] transition-colors">GitHub</a> <span>·</span> <a href="/zh-cn/about/" class="hover:text-[var(--accent)] transition-colors">关于我</a> </div> <a href="/zh-cn/ask/" class="text-[var(--accent)] font-semibold hover:underline"> 向我提问 (AI) → </a> </div> </div> </main> <!-- Right Sticky TOC Column (>= 1280px) --> <aside class="hidden xl:block"> <div class="sticky top-24 border-l border-[var(--border)] pl-5"> <h4 class="mb-3 font-mono-tabular text-[12.5px] font-semibold uppercase tracking-wider text-[var(--text-muted)]"> 本页目录 </h4> <ul class="space-y-2.5 text-[13.5px] text-[var(--text-secondary)] max-h-[calc(100vh-140px)] overflow-y-auto pr-2"> <li class> <a href="#sites_list-能看到哪些网站" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="sites_list 能看到哪些网站？"> sites_list 能看到哪些网站？ </a> </li><li class> <a href="#query-怎么把页面和关键词对上" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="query 怎么把页面和关键词对上？"> query 怎么把页面和关键词对上？ </a> </li><li class> <a href="#我会拿它查的八个问题" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="我会拿它查的八个问题"> 我会拿它查的八个问题 </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#1-最近的增长来自网页图片还是-discover" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="1. 最近的增长来自网页、图片，还是 Discover？"> 1. 最近的增长来自网页、图片，还是 Discover？ </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#2-哪些页面展示多点的人却很少" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="2. 哪些页面展示多，点的人却很少？"> 2. 哪些页面展示多，点的人却很少？ </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#3-同一篇文章在不同国家的表现差多少" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="3. 同一篇文章，在不同国家的表现差多少？"> 3. 同一篇文章，在不同国家的表现差多少？ </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#4-新增点击里有多少来自品牌词" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="4. 新增点击里，有多少来自品牌词？"> 4. 新增点击里，有多少来自品牌词？ </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#5-哪些页面以富媒体搜索结果等样式出现" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="5. 哪些页面以富媒体搜索结果等样式出现？"> 5. 哪些页面以富媒体搜索结果等样式出现？ </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#6-今天的点击少了是从几点开始的" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="6. 今天的点击少了，是从几点开始的？"> 6. 今天的点击少了，是从几点开始的？ </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#7-流量下降具体掉在哪个页面哪个词" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="7. 流量下降，具体掉在哪个页面、哪个词？"> 7. 流量下降，具体掉在哪个页面、哪个词？ </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#8-ai-overviews-和-ai-mode-带来了多少点击" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="8. AI Overviews 和 AI Mode 带来了多少点击？"> 8. AI Overviews 和 AI Mode 带来了多少点击？ </a> </li><li class> <a href="#query-的-12-个参数怎么填" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="query 的 12 个参数怎么填？"> query 的 12 个参数怎么填？ </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#7-种报告和-8-个分组维度" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="7 种报告和 8 个分组维度"> 7 种报告和 8 个分组维度 </a> </li><li class> <a href="#在-codex-里配置-gsc-mcp" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="在 Codex 里配置 GSC MCP"> 在 Codex 里配置 GSC MCP </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#1-用能看到网站的账号创建客户端" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="1. 用能看到网站的账号创建客户端"> 1. 用能看到网站的账号创建客户端 </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#2-在新项目里启用-api" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="2. 在新项目里启用 API"> 2. 在新项目里启用 API </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#3-给-codex-配上只读权限" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="3. 给 Codex 配上只读权限"> 3. 给 Codex 配上只读权限 </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#我遇到的-403-和-7-天授权限制" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="我遇到的 403 和 7 天授权限制"> 我遇到的 403 和 7 天授权限制 </a> </li> </ul> </div> </aside> </div> </div>  </main> <footer class="site-footer" data-astro-cid-sz7xmlte> <div class="footer-inner l-content" data-astro-cid-sz7xmlte> <div class="footer-primary" data-astro-cid-sz7xmlte> <div class="footer-sign" data-astro-cid-sz7xmlte> <span class="footer-seal" aria-hidden="true" data-astro-cid-sz7xmlte>晓<br data-astro-cid-sz7xmlte>风</span> <span class="footer-colophon" data-astro-cid-sz7xmlte>金陵烟雨中，晓风 谨识</span> </div> <div class="footer-tagline" data-astro-cid-sz7xmlte> 记录灵感，沉淀思考 · 慢品烟雨与代码 </div> <div class="copy" data-astro-cid-sz7xmlte>
+©2024 - 2026 By xiaofeng </div> </div> <div class="footer-secondary" data-astro-cid-sz7xmlte> <ul class="locale-list" data-astro-cid-sz7xmlte><li><a href="/en/" onclick="localStorage.selectedLang = &#34;en&#34;" lang="en">English</a></li><li><a href="/zh-cn/" onclick="localStorage.selectedLang = &#34;zh-cn&#34;" lang="zh-cn">简体中文</a></li></ul> <div class="icp-info" data-astro-cid-sz7xmlte> <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" data-astro-cid-sz7xmlte>苏ICP备2023046043号-3</a> </div> </div> </div> </footer>  <back-to-top class="back-to-top" hidden="true" data-astro-cid-wlspcwf4="true"> <button type="button" aria-label="Back to top" title="Back to top" data-astro-cid-wlspcwf4> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-wlspcwf4> <path d="m18 15-6-6-6 6" data-astro-cid-wlspcwf4></path> </svg> </button> </back-to-top>  <script type="module">class e extends HTMLElement{constructor(){super();const o=this.querySelector("button"),t=()=>{window.scrollY>350?(this.classList.add("show"),this.removeAttribute("hidden")):this.classList.remove("show")},s=()=>{window.scrollTo({top:0,behavior:"smooth"})};window.addEventListener("scroll",t,{passive:!0}),o?.addEventListener("click",s),t()}}customElements.get("back-to-top")||customElements.define("back-to-top",e);</script>  </body> </html> <script type="module" src="/_astro/PostLayout.astro_astro_type_script_index_0_lang.DZeQi8x4.js"></script>

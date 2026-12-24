@@ -1,0 +1,294 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="UTF-8"><title>What can Google Search Console MCP do? Two tools and eight ways to use them - frency.me</title><meta name="description" content="I connected Search Console to Codex and checked every tool Google’s MCP server listed. Here’s how to look up properties, match queries to pages, and measure branded and AI search traffic, with sample prompts and setup screenshots."><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="canonical" href="https://zhangyuliang1994.github.io/en/blog/codex-google-search-console-mcp/"><link rel="sitemap" href="/sitemap-index.xml"><meta name="generator" content="Astro v5.16.6"><link rel="alternate" hreflang="en" href="https://zhangyuliang1994.github.io/en/blog/codex-google-search-console-mcp/"><link rel="alternate" hreflang="zh-CN" href="https://zhangyuliang1994.github.io/zh-cn/blog/codex-google-search-console-mcp/"><link rel="alternate" hreflang="x-default" href="https://zhangyuliang1994.github.io/en/blog/codex-google-search-console-mcp/"><!-- RSS feed auto-discovery --><link rel="alternate" type="application/rss+xml" title="What can Google Search Console MCP do? Two tools and eight ways to use them - frency.me - RSS" href="/en/rss.xml"><!-- icon --><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" href="/favicon.png"><link rel="shortcut icon" href="/favicon.ico"><link rel="icon" sizes="192x192" href="/android-icon.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta name="color-scheme" content="light dark"><script>
+      (() => {
+        const saved = localStorage.getItem("theme");
+        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const isDark = saved === "dark" || (!saved && prefersDark);
+        if (isDark) {
+          document.documentElement.dataset.theme = "dark";
+          document.documentElement.classList.add("dark");
+        } else {
+          document.documentElement.dataset.theme = "light";
+          document.documentElement.classList.remove("dark");
+        }
+      })();
+    </script><!-- OGP --><meta property="og:type" content="website"><meta property="og:title" content="What can Google Search Console MCP do? Two tools and eight ways to use them - frency.me"><meta property="og:site_name" content="frency.me"><meta property="og:description" content="I connected Search Console to Codex and checked every tool Google’s MCP server listed. Here’s how to look up properties, match queries to pages, and measure branded and AI search traffic, with sample prompts and setup screenshots."><meta property="og:image" content="https://zhangyuliang1994.github.io/ogp.png"><meta property="og:url" content="https://zhangyuliang1994.github.io/en/blog/codex-google-search-console-mcp/"><meta property="og:locale" content="en"><meta name="twitter:card" content="summary"><meta name="twitter:site" content="@zhangyuliang1994"><!-- External Resource --><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" fetchpriority="high" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=LXGW+WenKai:wght@400;700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=LXGW+WenKai:wght@400;700&display=swap" media="print" onload="this.media='all'"><link rel="preload" as="style" fetchpriority="high" href="https://fonts.googleapis.com/icon?family=Material+Icons+Sharp&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons+Sharp&display=swap" media="print" onload="this.media='all'"><style>body{ font-family: "Noto Sans", sans-serif; }</style><link rel="stylesheet" href="/_astro/_id_.BV3uC09c.css">
+<style>.twikoo-wrap{margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--border, var(--color-border))}.twikoo-title{font-size:1.15rem;font-weight:700;margin-bottom:1rem;color:var(--text-primary)}.twikoo-title:before{content:"";display:inline-block;width:.5em;height:.5em;margin-right:.5em;background:var(--accent);transform:rotate(45deg);vertical-align:middle}.twikoo-wrap .twikoo{color:var(--text-primary)}.twikoo-wrap .el-button--primary{background-color:var(--accent)!important;border-color:var(--accent)!important}.twikoo-wrap .tk-comments a,.twikoo-wrap .tk-action-link,.twikoo-wrap .tk-admin-config svg,.twikoo-wrap .tk-comments-title svg{color:var(--accent)}.twikoo-wrap .el-textarea__inner,.twikoo-wrap .el-input__inner{background:var(--bg-surface, transparent);color:var(--text-primary);border-color:var(--border)}.twikoo-wrap .el-textarea__inner:focus,.twikoo-wrap .el-input__inner:focus{border-color:var(--accent)}.twikoo-wrap .tk-meta-input .el-input-group__prepend{background:var(--bg-muted, transparent);color:var(--text-secondary);border-color:var(--border)}.twikoo-wrap .tk-time,.twikoo-wrap .tk-comments-count{color:var(--text-muted)}.twikoo-wrap .tk-row-actions-start .tk-submit-action-icon:not(.OwO),.twikoo-wrap .tk-row-actions-start input[type=file]{display:none!important}
+</style></head> <body> <header class="site-header" data-astro-cid-3ef6ksr2> <div class="header-inner" data-astro-cid-3ef6ksr2> <!-- Brand --> <a class="brand" href="/en/" aria-label="frency.me" data-astro-cid-3ef6ksr2> <span class="brand-seal" aria-hidden="true" data-astro-cid-3ef6ksr2>XF</span> <span class="brand-name" data-astro-cid-3ef6ksr2>frency.me</span> </a> <!-- Desktop Navigation --> <nav class="desktop-nav" aria-label="Primary navigation" data-astro-cid-3ef6ksr2> <a href="/en/blog/" class="active" aria-current="page" data-astro-cid-3ef6ksr2> Blog </a><a href="/en/books/" data-astro-cid-3ef6ksr2> Reading </a><a href="/en/projects/" data-astro-cid-3ef6ksr2> Projects </a><a href="/en/categories/" data-astro-cid-3ef6ksr2> Categories </a><a href="/en/friends/" data-astro-cid-3ef6ksr2> Friends </a><a href="/en/guestbook/" data-astro-cid-3ef6ksr2> Guestbook </a><a href="/en/about/" data-astro-cid-3ef6ksr2> About </a> </nav> <!-- Header Tools: Language Switcher Capsule & Theme Toggle --> <div class="header-tools" data-astro-cid-3ef6ksr2> <a href="/zh-cn/blog/codex-google-search-console-mcp/" class="lang-pill" title="切换至中文" aria-label="切换至中文" data-astro-cid-3ef6ksr2> <span data-astro-cid-3ef6ksr2>中</span> <span class="sep" data-astro-cid-3ef6ksr2>/</span> <span class="active" data-astro-cid-3ef6ksr2>EN</span> </a> <button class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle color theme" data-theme-toggle data-astro-cid-x3pjskd3> <span class="material-icons-sharp theme-light" aria-hidden="true" data-astro-cid-x3pjskd3>light_mode</span> <span class="material-icons-sharp theme-dark" aria-hidden="true" data-astro-cid-x3pjskd3>dark_mode</span> </button> <script>
+  document.querySelectorAll("[data-theme-toggle]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const root = document.documentElement;
+      const current = root.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      const next = current === "dark" ? "light" : "dark";
+      root.dataset.theme = next;
+      if (next === "dark") {
+        root.classList.add("dark");
+      } else {
+        root.classList.remove("dark");
+      }
+      localStorage.setItem("theme", next);
+    });
+  });
+</script>  <!-- Mobile menu trigger --> <details class="mobile-menu" data-astro-cid-3ef6ksr2> <summary aria-label="Open navigation" data-astro-cid-3ef6ksr2> <span class="material-icons-sharp" aria-hidden="true" data-astro-cid-3ef6ksr2>menu</span> </summary> <div class="mobile-panel" data-astro-cid-3ef6ksr2> <nav aria-label="Mobile navigation" data-astro-cid-3ef6ksr2> <a href="/en/blog/" class="active" aria-current="page" data-astro-cid-3ef6ksr2> Blog </a><a href="/en/books/" data-astro-cid-3ef6ksr2> Reading </a><a href="/en/projects/" data-astro-cid-3ef6ksr2> Projects </a><a href="/en/categories/" data-astro-cid-3ef6ksr2> Categories </a><a href="/en/friends/" data-astro-cid-3ef6ksr2> Friends </a><a href="/en/guestbook/" data-astro-cid-3ef6ksr2> Guestbook </a><a href="/en/about/" data-astro-cid-3ef6ksr2> About </a> </nav> <div class="mobile-tools" data-astro-cid-3ef6ksr2> <a href="/zh-cn/blog/codex-google-search-console-mcp/" class="lang-pill mobile-lang-pill" title="切换至中文" data-astro-cid-3ef6ksr2> <span data-astro-cid-3ef6ksr2>中</span> <span class="sep" data-astro-cid-3ef6ksr2>/</span> <span class="active" data-astro-cid-3ef6ksr2>EN</span> </a> </div> </div> </details> </div> </div> </header>  <main class="l-main l-content-article">  <div class="mx-auto max-w-[1120px] py-4 sm:py-6"> <div class="grid grid-cols-1 gap-12 xl:grid-cols-[minmax(0,740px)_250px]"> <!-- Left main reading column (740px golden reading width) --> <main class="min-w-0"> <!-- 1. Top Meta Row --> <div class="mb-3.5 flex flex-wrap items-center gap-2.5 font-mono-tabular text-[13.5px] text-[var(--text-muted)]"> <a href="/en/blog/" class="inline-flex items-center gap-1 text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors"> <span>←</span> <span>Blog</span> </a> <span class="text-[var(--border-strong)]">/</span> <time datetime="2026-12-24T00:00:00.000Z" class="flex items-center gap-1.5"> <span>Dec 24, 2026</span> </time>  <span class="text-[var(--border-strong)]">·</span> <a href="/en/categories/Tech Sharing/" class="text-[var(--accent)] hover:underline">
+#Tech Sharing </a>   <span class="text-[var(--border-strong)]">·</span> <span>57 min read</span>  </div> <!-- 2. H1 Title --> <h1 class="mb-6 text-[27px] sm:text-[34px] font-bold leading-[1.38] text-[var(--text-primary)] font-serif tracking-tight"> What can Google Search Console MCP do? Two tools and eight ways to use them </h1> <!-- 3. Abstract Callout Box --> <blockquote class="mb-8 rounded-r-md border-l-[3px] border-[var(--accent)] bg-[var(--bg-muted)] px-5 py-4 text-[15.5px] leading-[1.78] text-[var(--text-secondary)] shadow-sm"> I connected Search Console to Codex and checked every tool Google’s MCP server listed. Here’s how to look up properties, match queries to pages, and measure branded and AI search traffic, with sample prompts and setup screenshots. </blockquote> <!-- Mobile Collapsible Table of Contents (< 1280px) --> <details class="xl:hidden mb-8 rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] p-3.5 text-sm"> <summary class="cursor-pointer font-medium text-[var(--text-primary)] flex items-center justify-between list-none"> <span class="flex items-center gap-2"> <span class="material-icons-sharp text-[1.1em] text-[var(--accent)]">toc</span> <span>Table of Contents</span> </span> <span class="text-xs text-[var(--text-muted)] font-mono-tabular">(18)</span> </summary> <ul class="mt-3 space-y-2 border-t border-[var(--border)] pt-3 text-[14px] text-[var(--text-secondary)]"> <li class> <a href="#which-sites-can-i-see-with-sites_list" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> Which sites can I see with sites_list? </a> </li><li class> <a href="#how-does-query-match-a-search-term-to-a-page" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> How does query match a search term to a page? </a> </li><li class> <a href="#eight-questions-to-ask-codex" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> Eight questions to ask Codex </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#1-did-growth-come-from-web-search-images-or-discover" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> 1. Did growth come from web search, images or Discover? </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#2-which-pages-get-seen-often-but-rarely-clicked" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> 2. Which pages get seen often but rarely clicked? </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#3-how-does-one-article-perform-in-different-countries" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> 3. How does one article perform in different countries? </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#4-how-much-growth-came-from-branded-searches" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> 4. How much growth came from branded searches? </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#5-which-pages-appear-in-special-search-features" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> 5. Which pages appear in special search features? </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#6-what-time-did-clicks-start-falling-today" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> 6. What time did clicks start falling today? </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#7-which-pages-and-queries-lost-clicks" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> 7. Which pages and queries lost clicks? </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#8-how-many-clicks-came-from-ai-overviews-and-ai-mode" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> 8. How many clicks came from AI Overviews and AI Mode? </a> </li><li class> <a href="#a-reference-for-all-12-query-parameters" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> A reference for all 12 query parameters </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#seven-report-types-and-eight-grouping-dimensions" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> Seven report types and eight grouping dimensions </a> </li><li class> <a href="#connecting-search-console-to-codex" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> Connecting Search Console to Codex </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#1-create-a-desktop-client-with-the-right-account" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> 1. Create a desktop client with the right account </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#2-enable-the-api-in-the-new-project" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> 2. Enable the API in the new project </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#3-give-codex-read-only-access" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> 3. Give Codex read-only access </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#the-403-error-and-the-seven-day-limit" class="block hover:text-[var(--accent)] transition-colors line-clamp-1"> The 403 error and the seven-day limit </a> </li> </ul> </details> <!-- 4. 16:9 Cover Image --> <figure class="my-8 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg-muted)]"> <img src="/_astro/cover.Ca2LTgY4_13Jk8m.webp" alt="What can Google Search Console MCP do? Two tools and eight ways to use them" loading="eager" fetchpriority="high" decoding="async" width="1200" height="675" class="aspect-[16/9] w-full object-cover"> </figure> <!-- 5. MDX Article Body --> <article class="prose-custom max-w-none text-[var(--text-primary)]">  <p>I connected Google Search Console (GSC) to Codex after reading <a href="https://x.com/fabienr34/status/2135464623382184244">Fabien SEO’s post on X</a>. Fabien mentioned that I could even look up clicks from AI Overviews and AI Mode. That made me curious. How much of my usual work in Search Console could I do from Codex?</p>
+<p>On December 24, 2026, I sent a <code>tools/list</code> request directly to Google’s MCP server at <code>https://searchconsole.googleapis.com/mcp</code>. The complete response listed <strong>two read-only tools</strong>.</p>
+<div class="text-left [&#38;_table]:!table [&#38;_td]:!min-w-0 [&#38;_th]:!min-w-0 [&#38;_td]:[overflow-wrap:anywhere] max-sm:[&#38;_table]:!text-sm max-sm:[&#38;_td]:!px-1.5 max-sm:[&#38;_th]:!px-1.5">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Tool</th><th>What it returns</th></tr></thead><tbody><tr><td><code>sites_list</code></td><td>Search Console properties, their identifiers and my permissions</td></tr><tr><td><code>query</code></td><td>Clicks, impressions, CTR and average position for a property and date range, depending on the report</td></tr></tbody></table></div>
+<p>I can ask which search terms brought clicks to a page. To find out whether Google indexed that page, I still need URL Inspection. A page with no clicks might be indexed just fine. The <a href="https://developers.google.com/webmaster-tools/v1/api_reference_index">Search Console API</a> also supports URL Inspection, sitemap management and adding or removing properties. None of those operations appeared in the MCP tool list.</p>
+<p>I’ll go through both tools and eight practical questions. If you haven’t connected yet, <a href="#connecting-search-console-to-codex">jump to the Codex setup screenshots</a>.</p>
+<details class="rounded-lg border border-[var(--border)] p-4"><summary class="cursor-pointer font-semibold">How to check the live tool list yourself</summary><p>This command asks the server for its tool list and uses <code>jq</code> to show the name and read-only flag of each tool. I could list the tools without credentials. Reading a property’s data requires authorization.</p><div class="text-left [--bg-muted:#24292e] max-sm:[&#38;_pre_code]:!whitespace-pre-wrap max-sm:[&#38;_pre_code]:![overflow-wrap:anywhere]"><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">curl</span><span style="color:#79B8FF"> -fsS</span><span style="color:#9ECBFF"> https://searchconsole.googleapis.com/mcp</span><span style="color:#79B8FF"> \</span></span>
+<span class="line"><span style="color:#79B8FF">  -H</span><span style="color:#9ECBFF"> &#39;Content-Type: application/json&#39;</span><span style="color:#79B8FF"> \</span></span>
+<span class="line"><span style="color:#79B8FF">  -H</span><span style="color:#9ECBFF"> &#39;Accept: application/json, text/event-stream&#39;</span><span style="color:#79B8FF"> \</span></span>
+<span class="line"><span style="color:#79B8FF">  -d</span><span style="color:#9ECBFF"> &#39;{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;tools/list&quot;,&quot;params&quot;:{}}&#39;</span><span style="color:#F97583"> |</span></span>
+<span class="line"><span style="color:#B392F0">  jq</span><span style="color:#79B8FF"> -r</span><span style="color:#9ECBFF"> &#39;.result.tools[] | [.name, .annotations.readOnlyHint] | @tsv&#39;</span></span></code></pre></div><p>I got <code>query true</code> and <code>sites_list true</code>. To see the parameters and return fields, replace the last line with <code>jq &#39;.result.tools[] | {name, inputSchema, outputSchema}&#39;</code>. The MCP protocol uses <code>tools/list</code> for discovery, so it doesn’t count as a third Search Console tool.</p></details>
+<h2 id="which-sites-can-i-see-with-sites_list">Which sites can I see with sites_list?</h2>
+<p>I start by listing properties. If I’ve added the same domain to Search Console a few different ways, just giving Codex the domain name leaves room for a mix-up.</p>
+<blockquote>
+<p>Call sites_list on the gsc server. Make a table of properties and my permissions. Keep domain properties and URL-prefix properties separate, even for the same domain. Show each siteUrl exactly as returned.</p>
+</blockquote>
+<p>This tool takes no arguments. The JSON examples here are the <code>params</code> object for an MCP <code>tools/call</code> request. In Codex, the plain English prompt above is enough.</p>
+<div class="text-left [--bg-muted:#24292e] max-sm:[&#38;_pre_code]:!whitespace-pre-wrap max-sm:[&#38;_pre_code]:![overflow-wrap:anywhere]"><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{</span><span style="color:#79B8FF">&quot;name&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;sites_list&quot;</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">&quot;arguments&quot;</span><span style="color:#E1E4E8">: {}}</span></span></code></pre></div>
+<p>Look for these fields in the <code>siteEntry</code> array.</p>
+<ul>
+<li><strong><code>siteUrl</code></strong> is the property identifier to pass to the next tool. <code>sc-domain:example.com</code> covers the whole domain. <code>https://www.example.com/</code> covers that URL prefix. Their traffic overlaps, so don’t add the two totals.</li>
+<li><strong><code>permissionLevel</code></strong> can indicate an owner (<code>SITE_OWNER</code>), a full user (<code>SITE_FULL_USER</code>) or a restricted user (<code>SITE_RESTRICTED_USER</code>). A <code>SITE_UNVERIFIED_USER</code> has no access to the data.</li>
+<li><strong><code>platformProperty</code></strong> appears on <a href="https://developers.google.com/webmaster-tools/v1/sites/list">platform properties</a> whose identifiers start with <code>sc-creator-profile:</code>. It includes a <code>platform</code> and sometimes a <code>handle</code>.</li>
+</ul>
+<h2 id="how-does-query-match-a-search-term-to-a-page">How does query match a search term to a page?</h2>
+<p>A GSC export gives me one sheet for pages and another for queries. Sort both by clicks and the first search term might have nothing to do with the first URL.</p>
+<p>Say I want to know <strong>what people searched for before clicking a particular article</strong>. I filter to the page and group by search term. Each row then gives me one query for that page.</p>
+<blockquote>
+<p>Use the gsc query tool for sc-domain:example.com from 2026-11-25 through 2026-12-22. Limit web search to <code>https://example.com/guide/</code>. Group by search term and show the 20 queries with the most clicks.</p>
+</blockquote>
+<div class="text-left [--bg-muted:#24292e] max-sm:[&#38;_pre_code]:!whitespace-pre-wrap max-sm:[&#38;_pre_code]:![overflow-wrap:anywhere]"><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="json"><code><span class="line"><span style="color:#E1E4E8">{</span></span>
+<span class="line"><span style="color:#79B8FF">  &quot;name&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;query&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">  &quot;arguments&quot;</span><span style="color:#E1E4E8">: {</span></span>
+<span class="line"><span style="color:#79B8FF">    &quot;siteUrl&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;sc-domain:example.com&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    &quot;startDate&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;2026-11-25&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    &quot;endDate&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;2026-12-22&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    &quot;type&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;WEB&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    &quot;scope&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;OVERALL&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    &quot;dataState&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;FINAL&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    &quot;dimensions&quot;</span><span style="color:#E1E4E8">: [</span><span style="color:#9ECBFF">&quot;QUERY&quot;</span><span style="color:#E1E4E8">],</span></span>
+<span class="line"><span style="color:#79B8FF">    &quot;dimensionFilterGroups&quot;</span><span style="color:#E1E4E8">: [{</span></span>
+<span class="line"><span style="color:#79B8FF">      &quot;groupType&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;AND&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">      &quot;filters&quot;</span><span style="color:#E1E4E8">: [{</span></span>
+<span class="line"><span style="color:#79B8FF">        &quot;dimension&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;PAGE&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">        &quot;operator&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;EQUALS&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">        &quot;expression&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;https://example.com/guide/&quot;</span></span>
+<span class="line"><span style="color:#E1E4E8">      }]</span></span>
+<span class="line"><span style="color:#E1E4E8">    }],</span></span>
+<span class="line"><span style="color:#79B8FF">    &quot;aggregationType&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#9ECBFF">&quot;AUTO&quot;</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    &quot;rowLimit&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">20</span><span style="color:#E1E4E8">,</span></span>
+<span class="line"><span style="color:#79B8FF">    &quot;startRow&quot;</span><span style="color:#E1E4E8">: </span><span style="color:#79B8FF">0</span></span>
+<span class="line"><span style="color:#E1E4E8">  }</span></span>
+<span class="line"><span style="color:#E1E4E8">}</span></span></code></pre></div>
+<p>For the reverse question, “Which pages got clicks for this term?”, filter by <code>QUERY</code> and group by <code>PAGE</code>. To get page and query pairs across the site, remove the page filter and set <code>dimensions</code> to <code>[&quot;PAGE&quot;, &quot;QUERY&quot;]</code>.</p>
+<p>Each item in <code>rows</code> has its <code>keys</code> in the order you specified. In the example above, <code>keys[0]</code> holds the search term. With page and query together, <code>keys[0]</code> holds the URL and <code>keys[1]</code> holds the term. The metrics are <code>clicks</code>, <code>impressions</code>, <code>ctr</code> and <code>position</code>. CTR comes back as a fraction, so <code>0.047</code> means 4.7%.</p>
+<h2 id="eight-questions-to-ask-codex">Eight questions to ask Codex</h2>
+<p>Replace <code>sc-domain:example.com</code> in the first prompt with the exact property from <code>sites_list</code>. Keep the same conversation open for the follow-ups.</p>
+<h3 id="1-did-growth-come-from-web-search-images-or-discover">1. Did growth come from web search, images or Discover?</h3>
+<blockquote>
+<p>Use gsc for sc-domain:example.com. Group web search by date to find the latest day with final data. Compare the two consecutive 28-day periods ending on that day. Fetch WEB, IMAGE, VIDEO and DISCOVER separately. Show clicks, impressions and changes for each source. Flag any report that returned no data.</p>
+</blockquote>
+<p>I like to check one day against the dashboard first. On my site, December 22 came back with 40 web clicks and 5,357 impressions. To get a total for the whole period, leave out <code>dimensions</code> and request the aggregate directly.</p>
+<h3 id="2-which-pages-get-seen-often-but-rarely-clicked">2. Which pages get seen often but rarely clicked?</h3>
+<blockquote>
+<p>Use the last 28 complete days of web search. Group by page and paginate as needed. Once you have the rows, keep pages with at least 1,000 impressions and an average position from 4 to 15. Sort by impressions, show CTR for the top ten, then find the five most visible search terms for each.</p>
+</blockquote>
+<p>A request with <code>rowLimit: 10</code> usually gets you the ten rows with the most <strong>clicks</strong>. If you sort just those ten by impressions, you might miss the pages you wanted. Apply those numeric thresholds to the results after retrieval.</p>
+<h3 id="3-how-does-one-article-perform-in-different-countries">3. How does one article perform in different countries?</h3>
+<blockquote>
+<p>Look at the last 28 complete days of web search for <code>https://example.com/guide/</code>. Filter to the US, Canada and the UK. Group by country and device, then compare clicks, impressions, CTR and average position across markets.</p>
+</blockquote>
+<p>Here I’d filter <code>PAGE</code> to the URL and use a multi-value <code>COUNTRY</code> filter with <code>USA</code>, <code>CAN</code> and <code>GBR</code>. The grouping dimensions are <code>COUNTRY</code> and <code>DEVICE</code>. Substitute the markets you work in.</p>
+<h3 id="4-how-much-growth-came-from-branded-searches">4. How much growth came from branded searches?</h3>
+<blockquote>
+<p>Compare two consecutive 28-day periods using final data. Check whether branded classification is available for this property. If it is, group by BRANDED_CLASSIFICATION and show clicks, impressions and changes for branded and non-branded searches.</p>
+</blockquote>
+<p>Google offers this breakdown for top-level properties with enough queries and impressions. You can’t add a search term filter to a request that groups or filters by brand classification. A regex for your brand name gives you a separate estimate under your own matching rules.</p>
+<h3 id="5-which-pages-appear-in-special-search-features">5. Which pages appear in special search features?</h3>
+<blockquote>
+<p>For the last 28 complete days, group by SEARCH_APPEARANCE alone. Take each appearance value the site actually returned, use it as a filter, then group by PAGE to get the five pages with the most clicks for each feature.</p>
+</blockquote>
+<p><a href="https://developers.google.com/webmaster-tools/v1/how-tos/all-your-data">Google recommends two steps</a>. Getting the available features first saves you from guessing which ones the site qualifies for.</p>
+<h3 id="6-what-time-did-clicks-start-falling-today">6. What time did clicks start falling today?</h3>
+<blockquote>
+<p>Get the last 48 hours of web search with HOUR and HOURLY_ALL. Flag firstIncompleteHour and later hours that may still change. Compare today’s complete hours with the same hours yesterday. Label the time zone.</p>
+</blockquote>
+<p><a href="https://developers.google.com/search/blog/2025/04/san-hourly-data">Hourly data goes back up to ten days</a>. Times are in US Pacific Time. If today’s figures only run through 10 a.m., use the same cutoff for yesterday.</p>
+<h3 id="7-which-pages-and-queries-lost-clicks">7. Which pages and queries lost clicks?</h3>
+<blockquote>
+<p>Compare the last two complete 28-day periods. Find the device type that lost the most clicks. Filter to it and rank pages by the absolute number of clicks lost. For each page, filter to that URL and find the queries that lost clicks. Check those queries on other devices too. Mark missing rows as “not returned.”</p>
+</blockquote>
+<p>I tried this on a game guide site I run. Here’s one query on one page, comparing October 28 through November 24 with November 25 through December 22.</p>
+<div class="text-left [&#38;_table]:!table [&#38;_td]:!min-w-0 [&#38;_th]:!min-w-0 [&#38;_td]:[overflow-wrap:anywhere] max-sm:[&#38;_table]:!text-sm max-sm:[&#38;_td]:!px-1.5 max-sm:[&#38;_th]:!px-1.5">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Mobile</th><th style="text-align:right">First 28 days</th><th style="text-align:right">Next 28 days</th></tr></thead><tbody><tr><td>Clicks</td><td style="text-align:right">11</td><td style="text-align:right">5</td></tr><tr><td>Impressions</td><td style="text-align:right">234</td><td style="text-align:right">271</td></tr><tr><td>CTR</td><td style="text-align:right">4.70%</td><td style="text-align:right">1.85%</td></tr><tr><td>Avg. position</td><td style="text-align:right">7.95</td><td style="text-align:right">8.05</td></tr></tbody></table></div>
+<p>The page still ranked around eighth and gained 37 impressions. On desktop, the term got 10 clicks in each period. Average position alone doesn’t explain those six missing mobile clicks. I’d check the results on my phone before touching the title.</p>
+<h3 id="8-how-many-clicks-came-from-ai-overviews-and-ai-mode">8. How many clicks came from AI Overviews and AI Mode?</h3>
+<blockquote>
+<p>Get final WEB data across all devices for November 25 through December 22, 2026. Fetch total clicks twice with the same filters, once with scope OVERALL and once with GENERATIVE_AI. Calculate the AI share. Then group by PAGE and show the ten pages with the most AI clicks.</p>
+</blockquote>
+<p>Of the site’s 1,203 web search clicks, <strong>271 came from generative AI features in Google Search, or 22.5%</strong>. The total already includes those 271 clicks.</p>
+<p><a href="https://support.google.com/webmasters/answer/16984139?hl=en">The report</a> combines AI Overviews and AI Mode. It offers breakdowns by page, date, country and device, but no individual search terms or average position. I can’t use those figures to tell whether an AI Overview had anything to do with the six clicks that query lost.</p>
+<h2 id="a-reference-for-all-12-query-parameters">A reference for all 12 query parameters</h2>
+<p>Start with the property, start date and end date. The other fields are optional. The table uses the spellings from <code>tools/list</code>. Where <a href="https://developers.google.com/webmaster-tools/v1/searchanalytics/query">Google’s REST reference</a> says <code>generativeAi</code>, for instance, the MCP tool takes <code>GENERATIVE_AI</code>.</p>
+<div class="text-left [&#38;_table]:!table [&#38;_td]:!min-w-0 [&#38;_th]:!min-w-0 [&#38;_td]:[overflow-wrap:anywhere] max-sm:[&#38;_table]:!text-sm max-sm:[&#38;_td]:!px-1.5 max-sm:[&#38;_th]:!px-1.5">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Parameter</th><th>What to use</th></tr></thead><tbody><tr><td><code>siteUrl</code></td><td>The exact identifier returned by <code>sites_list</code></td></tr><tr><td><code>startDate</code></td><td>First day in US Pacific Time, formatted as <code>YYYY-MM-DD</code></td></tr><tr><td><code>endDate</code></td><td>Last day in the same time zone. Both dates are inclusive</td></tr><tr><td><code>type</code></td><td>Report type, defaults to <code>WEB</code></td></tr><tr><td><code>searchType</code></td><td>Deprecated. Use <code>type</code></td></tr><tr><td><code>scope</code></td><td><code>OVERALL</code> includes AI by default. <code>GENERATIVE_AI</code> isolates AI features</td></tr><tr><td><code>dimensions</code></td><td>Grouping fields. Omit for a total</td></tr><tr><td><code>dimensionFilterGroups</code></td><td>Filters on pages, terms, markets and more. You can filter on a dimension without grouping by it</td></tr><tr><td><code>dataState</code></td><td><code>FINAL</code> for finalized results, <code>ALL</code> to include partial data, <code>HOURLY_ALL</code> for hourly data</td></tr><tr><td><code>aggregationType</code></td><td>Count by property or page. Usually leave it on <code>AUTO</code></td></tr><tr><td><code>rowLimit</code></td><td>Rows per request, from 1 to 25,000. Defaults to 1,000</td></tr><tr><td><code>startRow</code></td><td>Zero-based offset. For pages of 1,000 rows, start at 0, then 1,000</td></tr></tbody></table></div>
+<h3 id="seven-report-types-and-eight-grouping-dimensions">Seven report types and eight grouping dimensions</h3>
+<ul>
+<li><strong><code>type</code></strong> covers web (<code>WEB</code>), images (<code>IMAGE</code>), video (<code>VIDEO</code>), the News tab in Search (<code>NEWS</code>), Google News on the web and in the app (<code>GOOGLE_NEWS</code>), Discover (<code>DISCOVER</code>), and searches such as Google Lens and Circle to Search (<code>WEB_MULTIMODAL</code>).</li>
+<li><strong><code>dimensions</code></strong> accepts <code>DATE</code>, <code>HOUR</code>, <code>PAGE</code>, <code>QUERY</code>, <code>COUNTRY</code>, <code>DEVICE</code>, <code>SEARCH_APPEARANCE</code> and <code>BRANDED_CLASSIFICATION</code>.</li>
+<li><strong><a href="https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms">Generative AI data</a></strong> goes back to May 18, 2026 and is available for <code>WEB</code>, <code>WEB_MULTIMODAL</code> and <code>DISCOVER</code>. Check the <a href="https://support.google.com/webmasters/answer/16984139?hl=en">Search</a> and <a href="https://support.google.com/webmasters/answer/16983858?hl=en">Discover</a> reports for their respective dimensions.</li>
+</ul>
+<details class="rounded-lg border border-[var(--border)] p-4"><summary class="cursor-pointer font-semibold">How can I combine filters?</summary><p>Every group in <code>dimensionFilterGroups</code> must match, and <code>AND</code> is the only supported <code>groupType</code>. Six grouping dimensions are available for filtering. Use the date range to limit time.</p><ul>
+<li>Each item in <code>filters</code> takes a <code>dimension</code>, <code>operator</code> and <code>expression</code>. Operators are <code>EQUALS</code>, <code>NOT_EQUALS</code>, <code>CONTAINS</code>, <code>NOT_CONTAINS</code>, <code>INCLUDING_REGEX</code> and <code>EXCLUDING_REGEX</code>. Exact page and query matches are case-sensitive.</li>
+<li><code>filterLists</code> supports multiple exact matches on <code>COUNTRY</code> and <code>DEVICE</code> only. Supply a <code>dimension</code> and an <code>expressions</code> array of up to 1,000 values. Any one can match. Keep each dimension in either <code>filters</code> or <code>filterLists</code>.</li>
+<li>For brand classification use <code>EQUALS</code> with <code>BRANDED</code> or <code>NON_BRANDED</code>.</li>
+</ul></details>
+<details class="rounded-lg border border-[var(--border)] p-4"><summary class="cursor-pointer font-semibold">Why don’t the rows add up to my total?</summary><p>Look at <code>responseAggregationType</code>. <code>BY_PROPERTY</code> counts by property and <code>BY_PAGE</code> counts by canonical URL. Use <code>AUTO</code> when grouping or filtering by page, where <code>BY_PROPERTY</code> is unavailable. <code>DISCOVER</code> and <code>GOOGLE_NEWS</code> also exclude property aggregation and average position.</p><p><code>BY_NEWS_SHOWCASE_PANEL</code> requires <code>DISCOVER</code> or <code>GOOGLE_NEWS</code> and a <code>NEWS_SHOWCASE</code> appearance filter. You can’t also group or filter by page, or filter to a second appearance.</p><p><a href="https://developers.google.com/webmaster-tools/v1/how-tos/all-your-data#data_limits">Google may omit detail rows</a>. Each search type exposes up to 50,000 rows per day, so pagination can still miss terms. Get totals in a separate request. For recent data, check <code>metadata</code> for <code>firstIncompleteDate</code> or <code>firstIncompleteHour</code>. Results from that point onward may change.</p></details>
+<h2 id="connecting-search-console-to-codex">Connecting Search Console to Codex</h2>
+<p>I used Codex CLI <code>0.172.0</code> on macOS. Google hosts the MCP server so I didn’t need to install a local service. If you’re the only user, try <a href="https://support.google.com/cloud/answer/15544987?hl=en">Personal mode</a>. Only the Google account that creates the app can authorize it.</p>
+<h3 id="1-create-a-desktop-client-with-the-right-account">1. Create a desktop client with the right account</h3>
+<p>Check that you can see your site in <a href="https://search.google.com/search-console/">Search Console</a>. Open <a href="https://console.cloud.google.com/auth/overview/personal?hl=en">Personal mode onboarding</a> with that same Google account. It’s worth checking the avatar if you’re signed in to several accounts.</p>
+<p>I chose <strong>Create a new project</strong>, selected <strong>Desktop app</strong>, named it <code>Codex GSC MCP</code>, and checked <strong>Use this client for an AI-powered agent</strong>.</p>
+<p><img src="/_astro/personal-mode.DhNb_Voa_1TXo2M.webp" alt="Personal mode onboarding with a new project, a desktop client named Codex GSC MCP and the AI agent option selected" loading="lazy" decoding="async" fetchpriority="auto" width="560" height="684"></p>
+<p>Review the user data policy. If you agree, check the box and click <strong>Continue</strong>. <strong>Click Download JSON before you close the confirmation dialog.</strong> You won’t be able to see the full client secret again once you close it.</p>
+<h3 id="2-enable-the-api-in-the-new-project">2. Enable the API in the new project</h3>
+<p>Open the <a href="https://console.cloud.google.com/apis/library/searchconsole.googleapis.com?hl=en">Google Search Console API page</a>. Check the project picker at the top, switch to the project you just created, and click <strong>Enable</strong>.</p>
+<p><img src="/_astro/search-console-api.BYW--ghk_dORVg.webp" alt="Google Search Console API details showing searchconsole.googleapis.com with the status Enabled" loading="lazy" decoding="async" fetchpriority="auto" width="856" height="248"></p>
+<p>If you also started with a test project, check which project is showing <strong>Enabled</strong>. Each project has its own API settings.</p>
+<h3 id="3-give-codex-read-only-access">3. Give Codex read-only access</h3>
+<p>When I tried signing in with just the endpoint URL, I got <code>Dynamic client registration not supported</code>. <a href="https://docs.cloud.google.com/mcp/authenticate-mcp">Google’s remote MCP servers don’t support dynamic registration</a>. That’s where the JSON file comes in.</p>
+<p>Add the following to <code>~/.codex/config.toml</code>. If you already have a <code>[mcp_servers.gsc]</code> section, update it in place.</p>
+<div class="text-left [--bg-muted:#24292e] max-sm:[&#38;_pre_code]:!whitespace-pre-wrap max-sm:[&#38;_pre_code]:![overflow-wrap:anywhere]"><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="toml"><code><span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">mcp_servers</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">gsc</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">url = </span><span style="color:#9ECBFF">&quot;https://searchconsole.googleapis.com/mcp&quot;</span></span>
+<span class="line"><span style="color:#E1E4E8">scopes = [</span><span style="color:#9ECBFF">&quot;https://www.googleapis.com/auth/webmasters.readonly&quot;</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">enabled_tools = [</span><span style="color:#9ECBFF">&quot;sites_list&quot;</span><span style="color:#E1E4E8">, </span><span style="color:#9ECBFF">&quot;query&quot;</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#E1E4E8">[</span><span style="color:#B392F0">mcp_servers</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">gsc</span><span style="color:#E1E4E8">.</span><span style="color:#B392F0">oauth</span><span style="color:#E1E4E8">]</span></span>
+<span class="line"><span style="color:#E1E4E8">client_id = </span><span style="color:#9ECBFF">&quot;YOUR_CLIENT_ID&quot;</span></span>
+<span class="line"><span style="color:#E1E4E8">client_secret = </span><span style="color:#9ECBFF">&quot;YOUR_CLIENT_SECRET&quot;</span></span>
+<span class="line"><span style="color:#E1E4E8">callback_url = </span><span style="color:#9ECBFF">&quot;http://127.0.0.1/&quot;</span></span></code></pre></div>
+<p>Replace the placeholders with the full values of <code>installed.client_id</code> and <code>installed.client_secret</code> from the JSON file. Keep the <code>www.</code> in the <a href="https://developers.google.com/webmaster-tools/v1/how-tos/authorizing">read-only scope</a>. <a href="https://learn.chatgpt.com/docs/config-file/config-reference">Codex stores the secret in the config file</a> in plain text, so keep both files out of Git.</p>
+<p>Run this in your terminal.</p>
+<div class="[--bg-muted:#24292e]"><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8;overflow-x:auto" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#B392F0">codex</span><span style="color:#9ECBFF"> mcp</span><span style="color:#9ECBFF"> login</span><span style="color:#9ECBFF"> gsc</span></span></code></pre></div>
+<p>When the browser opens, choose the account that created the Personal app. Check that the permission is to view Search Console data, then authorize it. In a new Codex session, ask <code>sites_list</code> for your properties and use <code>query</code> to pull one day of data. That checks both tools.</p>
+<h3 id="the-403-error-and-the-seven-day-limit">The 403 error and the seven-day limit</h3>
+<p>I started with an <strong>External</strong> app in <strong>Testing</strong>. My first sign-in failed with <code>403: access_denied</code>. I was both the developer and the tester, but I still had to add my email address under <strong>Google Auth Platform → Audience → Test users</strong>.</p>
+<p>That worked. Then I learned that <a href="https://support.google.com/cloud/answer/15549945?hl=en">test user authorization and refresh tokens expire after seven days</a>, even with read-only Search Console access. <strong>Publish app</strong> was greyed out. The tooltip in my Chinese-language console asked for a homepage and a privacy policy URL.</p>
+<p><img src="/_astro/publish-disabled.DV0ilV01_Z2uic97.webp" alt="The disabled Publish app button in Google Cloud. The tooltip asks for the app name, support email, homepage and privacy policy URL." loading="lazy" decoding="async" fetchpriority="auto" width="404" height="262"></p>
+<p>I switched to the Personal setup above. An existing External app can’t be converted, so I made a new project, replaced the client ID and secret in my config, and ran <code>codex mcp login gsc</code> again. I left the original project alone.</p>
+<p>Personal mode skips publishing and the weekly test user deadline. You’ll still need to sign in again if you change clients or revoke access.</p>  </article> <!-- Tags List --> <div class="mt-10 pt-6 border-t border-[var(--border)] flex flex-wrap items-center gap-2 font-mono-tabular text-xs"> <span class="text-[var(--text-muted)]">Tags:</span> <a href="/en/tags/Google Search Console/" class="rounded bg-[var(--bg-muted)] px-2.5 py-1 text-[var(--text-secondary)] hover:bg-[var(--accent-subtle)] hover:text-[var(--accent)] transition-colors">
+#Google Search Console </a><a href="/en/tags/Codex/" class="rounded bg-[var(--bg-muted)] px-2.5 py-1 text-[var(--text-secondary)] hover:bg-[var(--accent-subtle)] hover:text-[var(--accent)] transition-colors">
+#Codex </a><a href="/en/tags/MCP/" class="rounded bg-[var(--bg-muted)] px-2.5 py-1 text-[var(--text-secondary)] hover:bg-[var(--accent-subtle)] hover:text-[var(--accent)] transition-colors">
+#MCP </a><a href="/en/tags/SEO/" class="rounded bg-[var(--bg-muted)] px-2.5 py-1 text-[var(--text-secondary)] hover:bg-[var(--accent-subtle)] hover:text-[var(--accent)] transition-colors">
+#SEO </a><a href="/en/tags/OAuth/" class="rounded bg-[var(--bg-muted)] px-2.5 py-1 text-[var(--text-secondary)] hover:bg-[var(--accent-subtle)] hover:text-[var(--accent)] transition-colors">
+#OAuth </a> </div> <section class="twikoo-wrap" aria-label="Comments"> <h2 class="twikoo-title">Comments</h2> <div id="tcomment" data-lang="en"></div> </section> <script src="https://cdn.jsdelivr.net/npm/twikoo@1.6.44/dist/twikoo.min.js" defer></script> <script>
+  window.addEventListener("load", function () {
+    var el = document.getElementById("tcomment");
+    if (!el || !window.twikoo) return;
+    twikoo.init({ envId: "https://twikoo.frency.me", el: "#tcomment", path: location.pathname, lang: el.dataset.lang });
+  });
+</script>  <!-- Author Signature Card --> <div class="mt-12 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg-surface)] p-6 shadow-sm"> <div class="flex items-center gap-4"> <img src="/_astro/about-avatar.D6bA7Hec_1aFH8m.webp" alt="Frency" loading="lazy" decoding="async" fetchpriority="auto" width="56" height="56" class="h-14 w-14 rounded-full border border-[var(--border)] object-cover flex-shrink-0"> <div class="flex-1 min-w-0"> <div class="flex items-center gap-2"> <h3 class="text-base font-bold text-[var(--text-primary)]">Frency</h3>  <span class="text-xs font-mono-tabular text-[var(--text-muted)]">· @zhangyuliang1994</span> </div> <p class="mt-1 text-sm text-[var(--text-secondary)] line-clamp-2"> Backend engineer, building indie SaaS tools and digital gardens in public. </p> </div> </div> <div class="mt-4 pt-3 border-t border-[var(--border)] flex items-center justify-between text-xs font-mono-tabular text-[var(--text-muted)]"> <div class="flex items-center gap-3"> <a href="/en/rss.xml" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent)] transition-colors">RSS</a> <span>·</span> <a href="https://github.com/zhangyuliang1994" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent)] transition-colors">GitHub</a> <span>·</span> <a href="/en/about/" class="hover:text-[var(--accent)] transition-colors">About</a> </div> <a href="/en/ask/" class="text-[var(--accent)] font-semibold hover:underline"> Ask me anything → </a> </div> </div> </main> <!-- Right Sticky TOC Column (>= 1280px) --> <aside class="hidden xl:block"> <div class="sticky top-24 border-l border-[var(--border)] pl-5"> <h4 class="mb-3 font-mono-tabular text-[12.5px] font-semibold uppercase tracking-wider text-[var(--text-muted)]"> On This Page </h4> <ul class="space-y-2.5 text-[13.5px] text-[var(--text-secondary)] max-h-[calc(100vh-140px)] overflow-y-auto pr-2"> <li class> <a href="#which-sites-can-i-see-with-sites_list" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="Which sites can I see with sites_list?"> Which sites can I see with sites_list? </a> </li><li class> <a href="#how-does-query-match-a-search-term-to-a-page" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="How does query match a search term to a page?"> How does query match a search term to a page? </a> </li><li class> <a href="#eight-questions-to-ask-codex" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="Eight questions to ask Codex"> Eight questions to ask Codex </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#1-did-growth-come-from-web-search-images-or-discover" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="1. Did growth come from web search, images or Discover?"> 1. Did growth come from web search, images or Discover? </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#2-which-pages-get-seen-often-but-rarely-clicked" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="2. Which pages get seen often but rarely clicked?"> 2. Which pages get seen often but rarely clicked? </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#3-how-does-one-article-perform-in-different-countries" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="3. How does one article perform in different countries?"> 3. How does one article perform in different countries? </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#4-how-much-growth-came-from-branded-searches" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="4. How much growth came from branded searches?"> 4. How much growth came from branded searches? </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#5-which-pages-appear-in-special-search-features" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="5. Which pages appear in special search features?"> 5. Which pages appear in special search features? </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#6-what-time-did-clicks-start-falling-today" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="6. What time did clicks start falling today?"> 6. What time did clicks start falling today? </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#7-which-pages-and-queries-lost-clicks" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="7. Which pages and queries lost clicks?"> 7. Which pages and queries lost clicks? </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#8-how-many-clicks-came-from-ai-overviews-and-ai-mode" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="8. How many clicks came from AI Overviews and AI Mode?"> 8. How many clicks came from AI Overviews and AI Mode? </a> </li><li class> <a href="#a-reference-for-all-12-query-parameters" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="A reference for all 12 query parameters"> A reference for all 12 query parameters </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#seven-report-types-and-eight-grouping-dimensions" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="Seven report types and eight grouping dimensions"> Seven report types and eight grouping dimensions </a> </li><li class> <a href="#connecting-search-console-to-codex" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="Connecting Search Console to Codex"> Connecting Search Console to Codex </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#1-create-a-desktop-client-with-the-right-account" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="1. Create a desktop client with the right account"> 1. Create a desktop client with the right account </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#2-enable-the-api-in-the-new-project" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="2. Enable the API in the new project"> 2. Enable the API in the new project </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#3-give-codex-read-only-access" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="3. Give Codex read-only access"> 3. Give Codex read-only access </a> </li><li class="pl-3 text-[13px] text-[var(--text-muted)]"> <a href="#the-403-error-and-the-seven-day-limit" class="block hover:text-[var(--accent)] transition-colors line-clamp-1" title="The 403 error and the seven-day limit"> The 403 error and the seven-day limit </a> </li> </ul> </div> </aside> </div> </div>  </main> <footer class="site-footer" data-astro-cid-sz7xmlte> <div class="footer-inner l-content" data-astro-cid-sz7xmlte> <div class="footer-primary" data-astro-cid-sz7xmlte> <div class="footer-sign" data-astro-cid-sz7xmlte> <span class="footer-seal" aria-hidden="true" data-astro-cid-sz7xmlte>晓<br data-astro-cid-sz7xmlte>风</span> <span class="footer-colophon" data-astro-cid-sz7xmlte>Written slowly, in the misty rain of Nanjing.</span> </div> <div class="footer-tagline" data-astro-cid-sz7xmlte> Capture inspiration, cultivate thoughts </div> <div class="copy" data-astro-cid-sz7xmlte>
+©2024 - 2026 By frency </div> </div> <div class="footer-secondary" data-astro-cid-sz7xmlte> <ul class="locale-list" data-astro-cid-sz7xmlte><li><a href="/en/" onclick="localStorage.selectedLang = &#34;en&#34;" lang="en">English</a></li><li><a href="/zh-cn/" onclick="localStorage.selectedLang = &#34;zh-cn&#34;" lang="zh-cn">简体中文</a></li></ul> <div class="icp-info" data-astro-cid-sz7xmlte> <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" data-astro-cid-sz7xmlte>苏ICP备2023046043号-3</a> </div> </div> </div> </footer>  <back-to-top class="back-to-top" hidden="true" data-astro-cid-wlspcwf4="true"> <button type="button" aria-label="Back to top" title="Back to top" data-astro-cid-wlspcwf4> <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-wlspcwf4> <path d="m18 15-6-6-6 6" data-astro-cid-wlspcwf4></path> </svg> </button> </back-to-top>  <script type="module">class e extends HTMLElement{constructor(){super();const o=this.querySelector("button"),t=()=>{window.scrollY>350?(this.classList.add("show"),this.removeAttribute("hidden")):this.classList.remove("show")},s=()=>{window.scrollTo({top:0,behavior:"smooth"})};window.addEventListener("scroll",t,{passive:!0}),o?.addEventListener("click",s),t()}}customElements.get("back-to-top")||customElements.define("back-to-top",e);</script>  </body> </html> <script type="module" src="/_astro/PostLayout.astro_astro_type_script_index_0_lang.DZeQi8x4.js"></script>
