@@ -1,1 +1,0 @@
-import{m as o}from"./medium-zoom.esm.bWEtUbjf.js";const r=()=>{o(".article-shell img",{margin:24,background:"color-mix(in srgb, var(--bg-primary) 94%, transparent)"})};r();document.addEventListener("astro:page-load",r);

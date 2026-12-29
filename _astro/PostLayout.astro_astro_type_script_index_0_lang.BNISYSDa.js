@@ -1,1 +1,0 @@
-import{m as r}from"./medium-zoom.esm.bWEtUbjf.js";const o=()=>{r(".prose-custom img",{margin:24,background:"color-mix(in srgb, var(--bg-primary) 94%, transparent)"})};o();document.addEventListener("astro:page-load",o);
